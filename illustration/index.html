@@ -26,17 +26,14 @@
 
         <div class="image-zoom-stage">
             <div class="image-zoom-container">
+                <div class="image-zoom-tabs" id="imageZoomTabs">
+                    <p class="image-zoom-tab image-zoom-title" id="imageZoomTitle"></p>
+                    <div class="image-zoom-frame-tabs" id="imageZoomFrameTabs" hidden></div>
+                </div>
                 <img id="zoomedImage" alt="Illustration">
                 <video id="zoomedIllustrationVideo" controls playsinline webkit-playsinline hidden></video>
             </div>
             <div class="image-zoom-frames" id="imageZoomFrames" role="group" aria-label="Views" hidden></div>
-            <div class="image-zoom-meta">
-                <div class="image-zoom-copy">
-                    <p class="image-zoom-title" id="imageZoomTitle"></p>
-                    <p class="image-zoom-format" id="imageZoomMeta"></p>
-                </div>
-                <p class="image-zoom-counter" id="imageZoomCounter"></p>
-            </div>
         </div>
     </div>
 

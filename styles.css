@@ -4457,7 +4457,7 @@ body:has(.project-images-panel) .project-back-link {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.95);
+    background: rgba(255, 255, 255, 0.92);
     z-index: 10000;
     align-items: center;
     justify-content: center;
@@ -4472,7 +4472,7 @@ body:has(.project-images-panel) .project-back-link {
     position: absolute;
     top: 2rem;
     right: 2rem;
-    color: var(--bg);
+    color: var(--text);
     font-size: 32px;
     cursor: pointer;
     z-index: 10001;
@@ -4534,7 +4534,7 @@ body:has(.project-images-panel) .project-back-link {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(12, 12, 12, 0.94);
+    background: rgba(255, 255, 255, 0.92);
     z-index: 100001;
     align-items: center;
     justify-content: center;
@@ -4549,7 +4549,7 @@ body:has(.project-images-panel) .project-back-link {
     position: absolute;
     top: 1.25rem;
     right: 1.25rem;
-    color: var(--bg);
+    color: var(--text);
     font-size: 32px;
     cursor: pointer;
     z-index: 10002;
@@ -4591,10 +4591,10 @@ body:has(.project-images-panel) .project-back-link {
     transform: translateY(-50%);
     width: 2.5rem;
     height: 2.5rem;
-    border: 0.25px solid rgba(250, 250, 250, 0.35);
+    border: 0.25px solid rgba(28, 28, 28, 0.35);
     border-radius: 3px;
-    background: rgba(12, 12, 12, 0.35);
-    color: var(--bg);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--text);
     font-family: inherit;
     font-size: 1rem;
     line-height: 1;
@@ -4604,8 +4604,8 @@ body:has(.project-images-panel) .project-back-link {
 
 .image-zoom-nav:hover,
 .image-zoom-nav:focus-visible {
-    background: rgba(250, 250, 250, 0.12);
-    border-color: rgba(250, 250, 250, 0.7);
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(28, 28, 28, 0.7);
     outline: none;
 }
 
@@ -4625,19 +4625,27 @@ body:has(.project-images-panel) .project-back-link {
 }
 
 .image-zoom-container {
-    width: 100%;
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
     position: relative;
-    min-height: 40vh;
+    min-height: 0;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.image-zoom-modal.is-loading .image-zoom-container {
+    min-width: min(100%, 240px);
+    min-height: 40vh;
 }
 
 .image-zoom-modal.is-loading .image-zoom-container::after {
     content: '';
     position: absolute;
     inset: 40% 42%;
-    border: 0.25px solid rgba(250, 250, 250, 0.45);
+    border: 0.25px solid rgba(28, 28, 28, 0.45);
     animation: illustration-zoom-pulse 1s ease-in-out infinite;
 }
 
@@ -4648,6 +4656,8 @@ body:has(.project-images-panel) .project-back-link {
 
 #zoomedImage,
 #zoomedIllustrationVideo {
+    position: relative;
+    z-index: 1;
     width: auto;
     max-width: 100%;
     height: auto;
@@ -4671,33 +4681,61 @@ body:has(.project-images-panel) .project-back-link {
     display: none;
 }
 
-.image-zoom-meta {
+.image-zoom-tabs {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: flex-end;
-    gap: 1rem;
-    color: var(--bg);
-    font-size: 11px;
-    letter-spacing: 0.04em;
+    align-self: flex-start;
+    gap: 0.35rem;
+    position: relative;
+    z-index: 0;
+    max-width: 100%;
+    margin: 0 0 -8px;
+}
+
+.image-zoom-tab {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+    padding: 0.4rem 0.6rem 1.15rem;
+    border: 0.25px solid var(--dotted-color);
+    border-bottom-color: var(--bg);
+    border-radius: 4px 4px 0 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 10px;
+    line-height: 1.1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .image-zoom-title {
-    margin: 0 0 0.2rem;
-    font-size: 13px;
-    letter-spacing: 0.02em;
+    background: var(--nav-color, var(--accent-sky));
+    border-bottom-color: var(--nav-color, var(--accent-sky));
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.image-zoom-format,
-.image-zoom-counter {
-    margin: 0;
-    opacity: 0.62;
-    text-transform: uppercase;
-    font-size: 10px;
-    letter-spacing: 0.08em;
+.image-zoom-frame-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.35rem;
 }
 
-.image-zoom-counter {
-    flex-shrink: 0;
+.image-zoom-frame-tabs[hidden] {
+    display: none;
+}
+
+.image-zoom-frame-tab {
+    cursor: pointer;
+}
+
+.image-zoom-frame-tab.is-active {
+    background: var(--nav-color, var(--accent-sky));
+    border-bottom-color: var(--nav-color, var(--accent-sky));
 }
 
 .image-zoom-frames {
@@ -4715,7 +4753,7 @@ body:has(.project-images-panel) .project-back-link {
     width: 4.75rem;
     height: 3.6rem;
     padding: 0;
-    border: 0.25px solid rgba(250, 250, 250, 0.35);
+    border: 0.25px solid rgba(28, 28, 28, 0.35);
     background: transparent;
     cursor: pointer;
     opacity: 0.55;
@@ -4734,7 +4772,7 @@ body:has(.project-images-panel) .project-back-link {
 .image-zoom-frame:focus-visible,
 .image-zoom-frame.is-active {
     opacity: 1;
-    border-color: rgba(250, 250, 250, 0.9);
+    border-color: rgba(28, 28, 28, 0.9);
     outline: none;
 }
 
@@ -6439,10 +6477,8 @@ video:not([controls])::-webkit-media-controls-play-button {
         width: 100%;
     }
 
-    .image-zoom-meta {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.35rem;
+    .image-zoom-tabs {
+        max-width: calc(100% - 3rem);
     }
 
     .image-zoom-modal.has-frames #zoomedImage {

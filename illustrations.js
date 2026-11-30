@@ -14,6 +14,7 @@ const illustrations = [
             { file: 'bearzoomin.png', thumb: 'thumbs/bearzoomin.jpg', label: 'Close up' },
         ],
     },
+    { file: 'daydream.jpg', thumb: 'daydream.jpg', w: 1275, h: 1800, tooltip: 'Daydream', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'The-Arrival_vector illustration.png', thumb: 'thumbs/The-Arrival.jpg', w: 1500, h: 1200, tooltip: 'The Arrival', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'Birt and Wirm.jpg', thumb: 'thumbs/Birt-and-Wirm.jpg', w: 2550, h: 3300, tooltip: 'Birt and Wirm', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'Robots Chatting_Vector.png', thumb: 'thumbs/Robots-Chatting-Vector.jpg', w: 8001, h: 4500, tooltip: 'Robots Chatting', filters: ['still', '2d'], format: 'Still / 2D' },
@@ -355,6 +356,24 @@ function closeImageZoom() {
     modal.classList.remove('active');
     document.body.style.overflow = '';
     document.removeEventListener('keydown', handleImageKeydown);
+    if (document.activeElement?.closest?.('.illustration-item')) {
+        document.activeElement.blur();
+    }
+    releaseIllustrationAccent();
+}
+
+function releaseIllustrationAccent() {
+    document.querySelectorAll('.illustration-item.has-accent-hover').forEach((item) => {
+        if (item.matches(':hover')) return;
+        item.classList.remove(
+            'has-accent-hover',
+            'accent-hover--border',
+            'accent-hover--text',
+            'accent-hover--button'
+        );
+        item.style.removeProperty('--accent-hover');
+        item.style.removeProperty('--accent-hover-soft');
+    });
 }
 
 function initImageZoom() {
@@ -379,9 +398,10 @@ function initImageZoom() {
     });
 
     modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            closeImageZoom();
+        if (e.target.closest('#zoomedImage, #zoomedIllustrationVideo, .image-zoom-nav, .image-zoom-close, .image-zoom-frames, .image-zoom-tab')) {
+            return;
         }
+        closeImageZoom();
     });
 }
 
@@ -412,16 +432,42 @@ function navigateImage(direction) {
 
 function updateZoomMeta(media) {
     const titleEl = document.getElementById('imageZoomTitle');
-    const metaEl = document.getElementById('imageZoomMeta');
-    const counterEl = document.getElementById('imageZoomCounter');
-    const frame = illustrationFrames(media)?.[currentFrameIndex];
+    const modal = document.getElementById('imageZoomModal');
     if (titleEl) titleEl.textContent = media?.tooltip || 'Illustration';
-    if (metaEl) metaEl.textContent = frame?.label || '';
-    if (counterEl) {
-        counterEl.textContent = imageZoomArray.length
-            ? `${currentImageIndex + 1} / ${imageZoomArray.length}`
-            : '';
+    modal?.style.setProperty(
+        '--nav-color',
+        illustrationTabColors[currentImageIndex % illustrationTabColors.length]
+    );
+    renderFrameLabelTabs(media);
+}
+
+function renderFrameLabelTabs(item) {
+    const wrap = document.getElementById('imageZoomFrameTabs');
+    const frames = illustrationFrames(item);
+    if (!wrap) return;
+
+    wrap.replaceChildren();
+    if (!frames) {
+        wrap.hidden = true;
+        return;
     }
+
+    wrap.hidden = false;
+    frames.forEach((frame, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'image-zoom-tab image-zoom-frame-tab';
+        const active = index === currentFrameIndex;
+        button.classList.toggle('is-active', active);
+        button.textContent = frame.label || `View ${index + 1}`;
+        button.setAttribute('aria-label', frame.label || `View ${index + 1}`);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        button.addEventListener('click', (event) => {
+            event.stopPropagation();
+            selectIllustrationFrame(index);
+        });
+        wrap.appendChild(button);
+    });
 }
 
 function renderZoomFrames(item) {
