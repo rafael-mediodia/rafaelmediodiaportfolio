@@ -20,6 +20,7 @@ const illustrations = [
     { file: 'Robots Chatting_Vector.png', thumb: 'thumbs/Robots-Chatting-Vector.jpg', w: 8001, h: 4500, tooltip: 'Robots Chatting', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'City_Monster.jpg', thumb: 'thumbs/City_Monster.jpg', w: 3000, h: 2400, tooltip: 'City Monster', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'The_Stonecreature.jpg', thumb: 'thumbs/The_Stonecreature.jpg', w: 3000, h: 2400, tooltip: 'Stone Creature', filters: ['still', '2d'], format: 'Still / 2D' },
+    { file: 'Pamahaw.jpg', thumb: 'thumbs/Pamahaw.jpg', w: 2550, h: 3300, tooltip: 'Pamahaw', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'celly and blobert.jpg', thumb: 'thumbs/celly-and-blobert.jpg', w: 2778, h: 1940, tooltip: 'Celly and Blobert', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'Exploration.jpg', thumb: 'thumbs/Exploration.jpg', w: 3000, h: 2400, tooltip: 'Exploration', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'smallwins_albumcover.jpg', thumb: 'thumbs/smallwins_albumcover.jpg', w: 1990, h: 2079, tooltip: 'Small Wins Album Cover', filters: ['still', '2d'], format: 'Still / 2D' },
