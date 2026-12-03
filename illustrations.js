@@ -15,6 +15,7 @@ const illustrations = [
         ],
     },
     { file: 'daydream.jpg', thumb: 'daydream.jpg', w: 1275, h: 1800, tooltip: 'Daydream', filters: ['still', '2d'], format: 'Still / 2D' },
+    { file: 'a little nervous.mp4', thumb: 'thumbs/a-little-nervous.gif', w: 3840, h: 2160, tooltip: 'A Little Nervous', filters: ['moving', '2d'], format: 'Moving / 2D', media: 'video' },
     { file: 'The-Arrival_vector illustration.png', thumb: 'thumbs/The-Arrival.jpg', w: 1500, h: 1200, tooltip: 'The Arrival', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'Birt and Wirm.jpg', thumb: 'thumbs/Birt-and-Wirm.jpg', w: 2550, h: 3300, tooltip: 'Birt and Wirm', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'Robots Chatting_Vector.png', thumb: 'thumbs/Robots-Chatting-Vector.jpg', w: 8001, h: 4500, tooltip: 'Robots Chatting', filters: ['still', '2d'], format: 'Still / 2D' },
