@@ -254,7 +254,6 @@ function initIllustrationsGallery() {
     } else {
         gallery.appendChild(fragment);
     }
-    initIllustrationReshuffle(gallery);
     updateIllustrationCount(gallery);
 
     if (useFloatingTooltip) {
@@ -291,25 +290,6 @@ function initIllustrationsGallery() {
             if (i < 8) queueIllustrationMedia(img);
         });
     }
-}
-
-function initIllustrationReshuffle(gallery) {
-    const reshuffleBtn = document.getElementById('illustrationReshuffleBtn');
-    if (!reshuffleBtn || reshuffleBtn.dataset.ready === 'true') return;
-    reshuffleBtn.dataset.ready = 'true';
-
-    reshuffleBtn.addEventListener('click', () => {
-        const items = Array.from(gallery.querySelectorAll('.illustration-item'));
-        for (let i = items.length - 1; i > 0; i -= 1) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [items[i], items[j]] = [items[j], items[i]];
-        }
-        if (gallery.querySelector('.illustration-column')) {
-            placeIllustrationColumns(gallery, items);
-        } else {
-            items.forEach((item) => gallery.appendChild(item));
-        }
-    });
 }
 
 const illustrationTabColors = [

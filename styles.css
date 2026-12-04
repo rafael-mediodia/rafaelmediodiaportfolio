@@ -4186,8 +4186,7 @@ body:has(.project-images-panel) .project-back-link {
     border: 0.25px solid var(--dotted-color);
 }
 
-.illustration-filter-btn,
-.illustration-reshuffle-btn {
+.illustration-filter-btn {
     font-family: inherit;
     padding: 0.35rem 0.55rem;
     border: 0.25px solid var(--dotted-color);
@@ -4202,25 +4201,12 @@ body:has(.project-images-panel) .project-back-link {
 }
 
 .illustration-filter-btn:hover,
-.illustration-filter-btn:focus-visible,
-.illustration-reshuffle-btn:hover,
-.illustration-reshuffle-btn:focus-visible {
+.illustration-filter-btn:focus-visible {
     outline: none;
 }
 
 .illustration-filter-btn--active {
     background: var(--nav-color, var(--accent-orange));
-}
-
-.illustration-reshuffle-btn {
-    flex: 0 0 auto;
-    background: var(--bg);
-    cursor: pointer;
-}
-
-.illustration-reshuffle-btn:hover,
-.illustration-reshuffle-btn:focus-visible {
-    background: var(--accent-sky);
 }
 
 .design-jump-link:nth-child(4n + 1),
