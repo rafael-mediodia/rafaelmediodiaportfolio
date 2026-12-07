@@ -211,7 +211,7 @@ function buildSidebarHTML(prefix, currentPath = window.location.pathname) {
     const archiveAria = isArchivePage ? ' aria-current="page"' : '';
     const motionReelLink = isIllustrationPage
         ? ''
-        : `<a href="${prefix}RAFAELMEDIODIA_MOTIONREEL.mp4" class="info-link" download>MOTION REEL</a>`;
+        : `<a href="${prefix}Archive/RAFAELMEDIODIA_MOTIONREEL.mp4" class="info-link" download>MOTION REEL</a>`;
     return `
         <div class="info-about-paper">
             <nav class="info-portfolio-switch" aria-label="Portfolio switcher">

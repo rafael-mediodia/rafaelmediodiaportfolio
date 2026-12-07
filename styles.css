@@ -4435,6 +4435,46 @@ body:has(.project-images-panel) .project-back-link {
     background: #000;
 }
 
+/* Archive page: 3-column gallery flow, items sized to their media */
+.motion-archive-page .motion-gallery {
+    display: flex;
+    gap: var(--gap);
+    align-items: flex-start;
+}
+
+.motion-archive-page .motion-column {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+.motion-archive-page .motion-video-item:hover,
+.motion-archive-page .motion-video-item.has-accent-hover {
+    z-index: 2;
+}
+
+.motion-archive-page .motion-video-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
+
+.image-zoom-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    background: #000;
+}
+
 /* Video Zoom Modal */
 .video-zoom-modal {
     display: none;

@@ -1,68 +1,4 @@
-const motionPosters = {
-    'RAFAELMEDIODIA_MOTIONREEL.mp4': 'motion-posters/RAFAELMEDIODIA_MOTIONREEL.jpg',
-    'AmericanDream/American Dream Series Part 0.mp4': 'motion-posters/American-Dream-Series-Part-0.jpg',
-    'BounceMuseum/BounceThumbnail.mp4': 'motion-posters/BounceThumbnail.jpg',
-    'BounceMuseum/BounceThumbnail2.mp4': 'motion-posters/bouncethumbnail2.jpg',
-    'superstitionsuperstitionsuperstition/Mini Clips.mp4': 'motion-posters/Mini-Clips.jpg',
-    'superstitionsuperstitionsuperstition/MiniClip2.mp4': 'motion-posters/MiniClip2.jpg',
-    'superstitionsuperstitionsuperstition/preview3.mp4': 'motion-posters/preview3.jpg',
-    'MYCELIUM_TITLECARD.mp4': 'motion-posters/MYCELIUM_TITLECARD.jpg',
-    'CHASINGSUNSETS.mp4': 'motion-posters/CHASINGSUNSETS.jpg',
-    'Motion/cutitout.mp4': 'motion-posters/cutitout.jpg',
-    'Motion/Bubbles (2).mp4': 'motion-posters/Bubbles-2.jpg',
-    'Motion/LOGO1-FULL.mp4': 'motion-posters/LOGO1-FULL.jpg',
-    'Motion/RAFAELMEDIODIA_ASSIGNMENT4_COLORLIGHTSHADOW.mp4': 'motion-posters/RAFAELMEDIODIA_ASSIGNMENT4_COLORLIGHTSHADOW.jpg',
-    'Motion/Whats at the core.mp4': 'motion-posters/Whats-at-the-core.jpg',
-    'Motion/StudioRafael.mp4': 'motion-posters/StudioRafael.jpg',
-    'Motion/LOGO2-FULL.mp4': 'motion-posters/LOGO2-FULL.jpg',
-    'Motion/girldinneranimation2-gs-color-addedtext.mp4': 'motion-posters/girldinneranimation2-gs-color-addedtext.jpg',
-    'Motion/Chemistry.mp4': 'motion-posters/Chemistry.jpg',
-    'Motion/2nd Ad.mp4': 'motion-posters/2nd-Ad.jpg',
-    'Motion/MagicalMischief.mp4': 'motion-posters/MagicalMischief.jpg',
-    'Motion/RAFAELMEDIODIA_FORMINMOTION.mp4': 'motion-posters/RAFAELMEDIODIA_FORMINMOTION.jpg',
-    'Motion/Comp 3.mp4': 'motion-posters/Comp-3.jpg',
-    'Motion/EXPIRATIONDATE-POST-GREEN.mp4': 'motion-posters/EXPIRATIONDATE-POST-GREEN.jpg',
-    'Motion/Comp 2.mp4': 'motion-posters/Comp-2.jpg',
-    'Motion/DingDongProductions.mp4': 'motion-posters/DingDongProductions.jpg',
-    'Motion/newstar!studio.mp4': 'motion-posters/newstar-studio.jpg',
-};
-
-const motionVideos = [
-    { src: 'MYCELIUM_TITLECARD.mp4', file: 'MYCELIUM_TITLECARD.mp4', tooltip: 'Mycelium Title Card', tooltipSubtitle: 'Film title for MYCELIUM, by Veronica Egas.' },
-    { src: 'CHASINGSUNSETS.mp4', file: 'CHASINGSUNSETS.mp4', tooltip: 'Chasing Sunsets', tooltipSubtitle: 'Film title card for Chasing Sunsets, by Veronica Egas.' },
-    { file: 'LOGO1-FULL.mp4', tooltip: 'Cortis Fan Motion' },
-    { file: 'LOGO2-FULL.mp4', tooltip: 'Cortis Fan Motion' },
-    { file: 'Whats at the core.mp4', tooltip: 'Whats At The Core' },
-    { file: 'Comp 2.mp4', tooltip: 'Bracketfly' },
-    { file: 'Comp 3.mp4', tooltip: 'Face To Face' },
-    { file: 'RAFAELMEDIODIA_FORMINMOTION.mp4', tooltip: 'Graphic Design Show' },
-    { file: '2nd Ad.mp4', tooltip: 'Jazz TV Ad' },
-    { file: 'Bubbles (2).mp4', tooltip: 'Particles' },
-    { file: 'RAFAELMEDIODIA_ASSIGNMENT4_COLORLIGHTSHADOW.mp4', tooltip: 'RISD Museum Show' },
-    { file: 'girldinneranimation2-gs-color-addedtext.mp4', tooltip: 'Girl Dinner Titlecard' },
-    { file: 'Chemistry.mp4', tooltip: 'Movement Exploration' },
-    { file: 'EXPIRATIONDATE-POST-GREEN.mp4', tooltip: 'Expiration Date' },
-    { file: 'DingDongProductions.mp4', tooltip: 'Ding Dong Productions' },
-    { file: 'MagicalMischief.mp4', tooltip: 'Magical Mischief' },
-    { file: 'StudioRafael.mp4', tooltip: 'Studio Rafael' },
-    { file: 'cutitout.mp4', tooltip: 'Cut It Out' },
-    { file: 'newstar!studio.mp4', tooltip: 'New Star Studio' }
-];
-
-function getMotionVideoFile(videoData) {
-    return typeof videoData === 'string' ? videoData : videoData.file;
-}
-
-function getMotionVideoSrc(videoData) {
-    if (typeof videoData === 'object' && videoData.src) return videoData.src;
-    const file = getMotionVideoFile(videoData);
-    return file.includes('/') ? file : `Motion/${file}`;
-}
-
-function getMotionPoster(src) {
-    if (!src) return null;
-    return motionPosters[src.split('#')[0]] || null;
-}
+// Archive content lives in archive.js (archiveProjects, archiveExternal, archiveStudies).
 
 function prefersHoverPreview() {
     return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -89,7 +25,6 @@ function bootMotion() {
         initVideoZoom();
     }
     scheduleMotionWork(() => {
-        initMotionFeatured();
         initMotionGallery();
     });
 }
@@ -98,18 +33,9 @@ function initMotionVisibilityHandler() {
     document.addEventListener('visibilitychange', () => {
         if (!motionInitialized) return;
         if (document.hidden) {
-            if (featuredVideo) {
-                featuredVideo.pause();
-            }
             document.querySelectorAll('#motionGallery video').forEach((v) => v.pause());
         } else {
             requestAnimationFrame(() => {
-                if (featuredVideo) {
-                    const r = featuredVideo.getBoundingClientRect();
-                    if (r.bottom > 0 && r.top < window.innerHeight && !featuredVideo.getAttribute('data-src')) {
-                        featuredVideo.play().catch(() => {});
-                    }
-                }
                 document.querySelectorAll('#motionGallery video').forEach((v) => {
                     if (v.getAttribute('data-src')) return;
                     const r = v.getBoundingClientRect();
@@ -124,8 +50,6 @@ function initMotionVisibilityHandler() {
 
 function setupMotionOnPage() {
     if (!document.getElementById('motionGallery')) return;
-    initArchiveJumpNavActiveState();
-    initMotionArchivePreviewVideos();
 
     if (!document.getElementById('archivePanels') && document.getElementById('videoZoomModal')) {
         initVideoZoom();
@@ -144,68 +68,11 @@ function setupMotionOnPage() {
     }
 }
 
-function initArchiveJumpNavActiveState() {
-    const nav = document.getElementById('archiveJumpNav') || document.querySelector('.archive-jump-nav');
-    if (!nav || nav.dataset.ready === 'true') return;
-    nav.dataset.ready = 'true';
-
-    const getLinks = () => Array.from(
-        nav.querySelectorAll('.illustration-filter-btn[href^="#"], .archive-jump-link[href^="#"], .design-jump-link[href^="#"]')
-    );
-
-    const setActive = (activeLink) => {
-        getLinks().forEach((link) => {
-            const active = link === activeLink;
-            link.classList.toggle('illustration-filter-btn--active', active);
-            link.classList.toggle('archive-jump-link--active', active);
-            if (active) link.setAttribute('aria-current', 'true');
-            else link.removeAttribute('aria-current');
-        });
-    };
-
-    nav.addEventListener('click', (e) => {
-        const link = e.target.closest('.illustration-filter-btn[href^="#"], .archive-jump-link[href^="#"], .design-jump-link[href^="#"]');
-        if (!link || !nav.contains(link)) return;
-        const target = document.getElementById(link.hash.slice(1));
-        if (!target) return;
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        history.replaceState(null, '', link.hash);
-        setActive(link);
-    });
-
-    const sections = getLinks()
-        .map((link) => document.getElementById(link.hash.slice(1)))
-        .filter(Boolean);
-
-    if (typeof IntersectionObserver === 'function' && sections.length) {
-        const observer = new IntersectionObserver((entries) => {
-            const visible = entries
-                .filter((entry) => entry.isIntersecting)
-                .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-            if (!visible) return;
-            const link = getLinks().find((item) => item.hash === `#${visible.target.id}`);
-            if (link) setActive(link);
-        }, { rootMargin: '-15% 0px -65% 0px', threshold: [0.15, 0.4] });
-        sections.forEach((section) => observer.observe(section));
-    }
-
-    const hashLink = getLinks().find((link) => link.hash && link.hash === window.location.hash);
-    setActive(hashLink || getLinks()[0]);
-    if (hashLink) {
-        requestAnimationFrame(() => {
-            document.getElementById(hashLink.hash.slice(1))?.scrollIntoView({ block: 'start' });
-        });
-    }
-}
-
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', setupMotionOnPage);
 } else {
     setupMotionOnPage();
 }
-
-let featuredVideo = null;
 
 function bindArchivePreviewInteraction(video, options = {}) {
     const { heavy = false } = options;
@@ -238,93 +105,6 @@ function bindArchivePreviewInteraction(video, options = {}) {
     }, { rootMargin: '40px 0px', threshold: 0.15 });
 
     observer.observe(video);
-}
-
-function initMotionArchivePreviewVideos() {
-    const videos = document.querySelectorAll('.motion-archive-project-media video[data-src]');
-    if (!videos.length) return;
-
-    videos.forEach((video) => {
-        const src = video.getAttribute('data-src') || '';
-        const poster = getMotionPoster(src);
-        if (poster && !video.getAttribute('poster')) {
-            video.setAttribute('poster', poster);
-        }
-        bindArchivePreviewInteraction(video, {
-            heavy: video.dataset.heavy === 'true' || src.includes('American Dream'),
-        });
-    });
-}
-
-function initMotionFeatured() {
-    const featuredContainer = document.getElementById('motionFeatured');
-    if (!featuredContainer) return;
-
-    const featuredSrc = 'RAFAELMEDIODIA_MOTIONREEL.mp4';
-    const featuredPoster = getMotionPoster(featuredSrc);
-
-    featuredVideo = document.createElement('video');
-    featuredVideo.setAttribute('data-src', featuredSrc);
-    if (featuredPoster) featuredVideo.setAttribute('poster', featuredPoster);
-    featuredVideo.muted = true;
-    featuredVideo.loop = true;
-    featuredVideo.playsInline = true;
-    featuredVideo.preload = 'none';
-    featuredVideo.setAttribute('playsinline', '');
-    featuredVideo.setAttribute('webkit-playsinline', '');
-    featuredVideo.setAttribute('loop', '');
-    featuredVideo.setAttribute('muted', '');
-    featuredVideo.dataset.heavy = 'true';
-    featuredVideo.className = 'motion-featured-video';
-    featuredContainer.dataset.videoSrc = featuredSrc;
-    featuredContainer.dataset.tooltip = 'Rafael Mediodia Motion Reel 2026!';
-    featuredContainer.setAttribute('aria-label', 'Motion Reel');
-    featuredContainer.setAttribute('role', 'button');
-    featuredContainer.tabIndex = 0;
-
-    featuredContainer.appendChild(featuredVideo);
-    bindArchivePreviewInteraction(featuredVideo, { heavy: true });
-
-    if (!motionArchiveTooltip) {
-        motionArchiveTooltip = document.createElement('div');
-        motionArchiveTooltip.className = 'project-tooltip';
-        document.body.appendChild(motionArchiveTooltip);
-    }
-
-    if (!featuredContainer.closest('.motion-archive-card')) {
-        const featuredCaption = document.createElement('div');
-        featuredCaption.className = 'motion-featured-caption';
-        featuredCaption.textContent = 'Rafael Mediodia Motion Reel 2026!';
-        featuredContainer.insertAdjacentElement('afterend', featuredCaption);
-    }
-
-    featuredContainer.addEventListener('click', () => {
-        openVideoZoom(featuredSrc);
-    });
-
-    featuredContainer.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openVideoZoom(featuredSrc);
-        }
-    });
-
-    featuredContainer.addEventListener('mouseover', (e) => {
-        motionArchiveTooltip.innerHTML = '<div class="project-tooltip-title">Rafael Mediodia Motion Reel 2026!</div>';
-        motionArchiveTooltip.style.opacity = '1';
-        motionArchiveTooltip.style.left = `${e.clientX + 5}px`;
-        motionArchiveTooltip.style.top = `${e.clientY + 5}px`;
-    });
-
-    featuredContainer.addEventListener('mousemove', (e) => {
-        if (motionArchiveTooltip.style.opacity !== '1') return;
-        motionArchiveTooltip.style.left = `${e.clientX + 5}px`;
-        motionArchiveTooltip.style.top = `${e.clientY + 5}px`;
-    });
-
-    featuredContainer.addEventListener('mouseleave', () => {
-        motionArchiveTooltip.style.opacity = '0';
-    });
 }
 
 function queueArchiveVideoLoad(vid, options) {
@@ -406,6 +186,28 @@ function renderMotionTooltip(item) {
     }
 }
 
+function syncArchiveItemRatio(item) {
+    const media = item.querySelector('video, img');
+    if (!media) return;
+
+    const apply = () => {
+        const w = media.videoWidth || media.naturalWidth;
+        const h = media.videoHeight || media.naturalHeight;
+        if (w && h) {
+            item.style.aspectRatio = `${w} / ${h}`;
+        }
+    };
+
+    if (media.tagName === 'VIDEO') {
+        if (media.readyState >= 1) apply();
+        else media.addEventListener('loadedmetadata', apply, { once: true });
+    } else if (media.complete && media.naturalWidth) {
+        apply();
+    } else {
+        media.addEventListener('load', apply, { once: true });
+    }
+}
+
 function initMotionGallery() {
     const gallery = document.getElementById('motionGallery');
     if (!gallery || gallery.dataset.ready === 'true') return;
@@ -417,26 +219,30 @@ function initMotionGallery() {
         document.body.appendChild(motionArchiveTooltip);
     }
 
-    const fragment = document.createDocumentFragment();
+    const columns = [0, 1, 2].map(() => {
+        const column = document.createElement('div');
+        column.className = 'motion-column';
+        return column;
+    });
+    let columnIndex = 0;
+    const appendArchiveItem = (el) => {
+        columns[columnIndex % columns.length].appendChild(el);
+        columnIndex += 1;
+    };
 
-    motionVideos.forEach((videoData) => {
-        const videoSrc = getMotionVideoSrc(videoData);
-        const tooltipText = videoData.tooltip || 'More Motion';
-        const poster = getMotionPoster(videoSrc);
-
-        const videoContainer = document.createElement('div');
-        videoContainer.className = 'motion-video-item';
-        videoContainer.dataset.videoSrc = videoSrc;
-        videoContainer.dataset.tooltip = tooltipText;
-        videoContainer.setAttribute('role', 'button');
-        videoContainer.setAttribute('aria-label', `Open ${tooltipText}`);
-        videoContainer.tabIndex = 0;
-        if (videoData.tooltipSubtitle) {
-            videoContainer.dataset.tooltipSubtitle = videoData.tooltipSubtitle;
+    const createThumbMedia = (thumb) => {
+        if (archiveMediaType(thumb) === 'image') {
+            const img = document.createElement('img');
+            img.src = thumb.src;
+            img.alt = '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.draggable = false;
+            return img;
         }
-
         const video = document.createElement('video');
-        video.setAttribute('data-src', videoSrc);
+        video.setAttribute('data-src', thumb.src);
+        const poster = thumb.poster || null;
         if (poster) video.setAttribute('poster', poster);
         video.muted = true;
         video.loop = true;
@@ -444,13 +250,85 @@ function initMotionGallery() {
         video.preload = 'none';
         video.setAttribute('playsinline', '');
         video.setAttribute('webkit-playsinline', '');
+        return video;
+    };
 
-        videoContainer.appendChild(video);
-        fragment.appendChild(videoContainer);
-        bindArchivePreviewInteraction(video, { heavy: true });
+    archiveProjects.forEach((project) => {
+        project.thumbs.forEach((thumb) => {
+            const item = document.createElement('div');
+            item.className = 'motion-video-item';
+            item.dataset.archiveProject = project.id;
+            item.dataset.tooltip = project.title;
+            item.dataset.tooltipSubtitle = project.description;
+            item.setAttribute('role', 'button');
+            item.setAttribute('aria-label', `Open ${project.title}`);
+            item.tabIndex = 0;
+            if (thumb.ratio) item.style.aspectRatio = thumb.ratio;
+
+            const media = createThumbMedia(thumb);
+            if (archiveMediaType(thumb) !== 'image' && thumb.heavy) media.dataset.heavy = 'true';
+            item.appendChild(media);
+            appendArchiveItem(item);
+            syncArchiveItemRatio(item);
+            if (media.tagName === 'VIDEO') {
+                bindArchivePreviewInteraction(media, { heavy: !!thumb.heavy });
+            }
+        });
     });
 
-    gallery.appendChild(fragment);
+    archiveExternal.forEach((entry) => {
+        entry.thumbs.forEach((thumb) => {
+            const link = document.createElement('a');
+            link.className = 'motion-video-item';
+            link.href = entry.href;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.dataset.tooltip = entry.title;
+            link.dataset.tooltipSubtitle = entry.description;
+            link.setAttribute('aria-label', `Open ${entry.title} on Vimeo`);
+            if (thumb.ratio) link.style.aspectRatio = thumb.ratio;
+
+            const media = createThumbMedia(thumb);
+            link.appendChild(media);
+            appendArchiveItem(link);
+            syncArchiveItemRatio(link);
+            if (media.tagName === 'VIDEO') {
+                bindArchivePreviewInteraction(media, {});
+            }
+        });
+    });
+
+    archiveStudies.forEach((videoData, studyIndex) => {
+        const videoSrc = videoData.src;
+        const tooltipText = videoData.tooltip || 'More Motion';
+        const isImage = archiveMediaType(videoData) === 'image';
+
+        const videoContainer = document.createElement('div');
+        videoContainer.className = 'motion-video-item';
+        if (isImage) {
+            videoContainer.dataset.archiveStudyIndex = String(studyIndex);
+        } else {
+            videoContainer.dataset.videoSrc = videoSrc;
+        }
+        videoContainer.dataset.tooltip = tooltipText;
+        videoContainer.setAttribute('role', 'button');
+        videoContainer.setAttribute('aria-label', `Open ${tooltipText}`);
+        videoContainer.tabIndex = 0;
+        if (videoData.ratio) videoContainer.style.aspectRatio = videoData.ratio;
+        if (videoData.tooltipSubtitle) {
+            videoContainer.dataset.tooltipSubtitle = videoData.tooltipSubtitle;
+        }
+
+        const media = createThumbMedia(videoData);
+        videoContainer.appendChild(media);
+        appendArchiveItem(videoContainer);
+        syncArchiveItemRatio(videoContainer);
+        if (media.tagName === 'VIDEO') {
+            bindArchivePreviewInteraction(media, { heavy: true });
+        }
+    });
+
+    columns.forEach((column) => gallery.appendChild(column));
 
     gallery.addEventListener('mouseover', (e) => {
         const item = e.target.closest('.motion-video-item');
@@ -473,7 +351,16 @@ function initMotionGallery() {
 
     gallery.addEventListener('click', (e) => {
         const item = e.target.closest('.motion-video-item');
-        if (item?.dataset.videoSrc) {
+        if (!item) return;
+        if (item.dataset.archiveProject) {
+            openArchiveMediaViewer(item.dataset.archiveProject);
+            return;
+        }
+        if (item.dataset.archiveStudyIndex !== undefined) {
+            openArchiveStudyViewer(Number(item.dataset.archiveStudyIndex));
+            return;
+        }
+        if (item.dataset.videoSrc) {
             openVideoZoom(item.dataset.videoSrc);
         }
     });
@@ -481,9 +368,21 @@ function initMotionGallery() {
     gallery.addEventListener('keydown', (e) => {
         if (e.key !== 'Enter' && e.key !== ' ') return;
         const item = e.target.closest('.motion-video-item');
-        if (!item?.dataset.videoSrc) return;
-        e.preventDefault();
-        openVideoZoom(item.dataset.videoSrc);
+        if (!item) return;
+        if (item.dataset.archiveProject) {
+            e.preventDefault();
+            openArchiveMediaViewer(item.dataset.archiveProject);
+            return;
+        }
+        if (item.dataset.archiveStudyIndex !== undefined) {
+            e.preventDefault();
+            openArchiveStudyViewer(Number(item.dataset.archiveStudyIndex));
+            return;
+        }
+        if (item.dataset.videoSrc) {
+            e.preventDefault();
+            openVideoZoom(item.dataset.videoSrc);
+        }
     });
 }
 
@@ -534,7 +433,7 @@ function navigateVideo(direction) {
 
     currentVideoIndex = (currentVideoIndex + direction + videoZoomArray.length) % videoZoomArray.length;
     const video = document.getElementById('zoomedVideo');
-    const videoFile = getMotionVideoSrc(videoZoomArray[currentVideoIndex]);
+    const videoFile = videoZoomArray[currentVideoIndex].src;
 
     video.src = videoFile;
     video.load();
@@ -547,8 +446,8 @@ function openVideoZoom(videoSrc) {
     const modal = document.getElementById('videoZoomModal');
     const video = document.getElementById('zoomedVideo');
 
-    videoZoomArray = motionVideos;
-    currentVideoIndex = motionVideos.findIndex(v => getMotionVideoSrc(v) === videoSrc);
+    videoZoomArray = archiveStudies;
+    currentVideoIndex = archiveStudies.findIndex(v => v.src === videoSrc);
 
     if (currentVideoIndex === -1) {
         currentVideoIndex = 0;
@@ -564,4 +463,236 @@ function openVideoZoom(videoSrc) {
     video.addEventListener('loadedmetadata', () => {
         video.play();
     }, { once: true });
+}
+
+let archiveViewerProject = null;
+let archiveViewerIndex = 0;
+let archiveViewerBound = false;
+
+const archiveViewerAccents = [
+    'var(--accent-sky)',
+    'var(--accent-green)',
+    'var(--accent-yellow)',
+    'var(--accent-orange)',
+];
+
+function archiveViewerAccent() {
+    const index = archiveProjects.findIndex((p) => p === archiveViewerProject);
+    return archiveViewerAccents[(index < 0 ? 0 : index) % archiveViewerAccents.length];
+}
+
+function archiveMediaLabel(item, index) {
+    return item.label || item.caption || `View ${index + 1}`;
+}
+
+function bindArchiveMediaViewer() {
+    if (archiveViewerBound) return;
+    const modal = document.getElementById('archiveMediaModal');
+    if (!modal) return;
+    archiveViewerBound = true;
+
+    document.getElementById('archiveMediaClose')?.addEventListener('click', closeArchiveMediaViewer);
+    document.getElementById('archiveMediaPrev')?.addEventListener('click', () => navigateArchiveMedia(-1));
+    document.getElementById('archiveMediaNext')?.addEventListener('click', () => navigateArchiveMedia(1));
+
+    modal.addEventListener('click', (e) => {
+        if (e.target.closest('#zoomedImage, #zoomedIllustrationVideo, .image-zoom-nav, .image-zoom-close, .image-zoom-frames, .image-zoom-tab')) {
+            return;
+        }
+        closeArchiveMediaViewer();
+    });
+}
+
+function openArchiveMediaViewer(projectOrId) {
+    const project = typeof projectOrId === 'string'
+        ? archiveProjects.find((p) => p.id === projectOrId)
+        : projectOrId;
+    if (!project || !project.media || !project.media.length) return;
+    bindArchiveMediaViewer();
+
+    archiveViewerProject = project;
+    archiveViewerIndex = 0;
+
+    const modal = document.getElementById('archiveMediaModal');
+    modal.style.setProperty('--nav-color', archiveViewerAccent());
+    modal.style.display = 'flex';
+    modal.classList.add('active');
+    modal.removeAttribute('aria-hidden');
+    document.body.style.overflow = 'hidden';
+
+    refreshArchiveViewer();
+    document.addEventListener('keydown', handleArchiveViewerKeydown);
+}
+
+function openArchiveStudyViewer(studyIndex) {
+    const study = archiveStudies[studyIndex];
+    if (!study) return;
+    openArchiveMediaViewer({
+        title: study.tooltip || 'Archive',
+        media: [{
+            type: archiveMediaType(study),
+            src: study.src,
+            poster: study.poster || null,
+            label: study.tooltip || 'View 1',
+            caption: study.tooltipSubtitle || '',
+        }],
+    });
+}
+
+function closeArchiveMediaViewer() {
+    const modal = document.getElementById('archiveMediaModal');
+    if (!modal) return;
+
+    const video = document.getElementById('zoomedIllustrationVideo');
+    video?.pause();
+    video?.removeAttribute('src');
+    video?.load();
+    const img = document.getElementById('zoomedImage');
+    img?.removeAttribute('src');
+
+    modal.style.display = 'none';
+    modal.classList.remove('active', 'is-loading', 'has-frames');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', handleArchiveViewerKeydown);
+    archiveViewerProject = null;
+}
+
+function handleArchiveViewerKeydown(e) {
+    if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        navigateArchiveMedia(-1);
+    } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        navigateArchiveMedia(1);
+    } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeArchiveMediaViewer();
+    }
+}
+
+function navigateArchiveMedia(direction) {
+    if (!archiveViewerProject) return;
+    selectArchiveMedia(archiveViewerIndex + direction);
+}
+
+function selectArchiveMedia(index) {
+    if (!archiveViewerProject) return;
+    const total = archiveViewerProject.media.length;
+    archiveViewerIndex = ((index % total) + total) % total;
+    refreshArchiveViewer();
+}
+
+function renderArchiveViewerTabs() {
+    const wrap = document.getElementById('archiveZoomFrameTabs');
+    const titleEl = document.getElementById('archiveZoomTitle');
+    if (!titleEl || !archiveViewerProject) return;
+
+    if (wrap) {
+        wrap.hidden = true;
+        wrap.replaceChildren();
+    }
+
+    const item = archiveViewerProject.media[archiveViewerIndex];
+    titleEl.textContent = (item && (item.label || item.caption)) || archiveViewerProject.title;
+}
+
+function renderArchiveViewerFrames() {
+    const strip = document.getElementById('archiveZoomFrames');
+    const modal = document.getElementById('archiveMediaModal');
+    if (!strip || !modal || !archiveViewerProject) return;
+
+    const media = archiveViewerProject.media;
+    const hasFrames = media.length > 1;
+    modal.classList.toggle('has-frames', hasFrames);
+    strip.hidden = !hasFrames;
+    strip.replaceChildren();
+    if (!hasFrames) return;
+    strip.setAttribute('aria-label', `${archiveViewerProject.title} media`);
+
+    media.forEach((entry, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'image-zoom-frame';
+        if (index === archiveViewerIndex) button.classList.add('is-active');
+        button.setAttribute('aria-label', archiveMediaLabel(entry, index));
+        button.setAttribute('aria-pressed', index === archiveViewerIndex ? 'true' : 'false');
+
+        if (archiveMediaType(entry) === 'video') {
+            const thumb = document.createElement('video');
+            thumb.muted = true;
+            thumb.playsInline = true;
+            thumb.preload = 'none';
+            const poster = entry.poster || null;
+            if (poster) {
+                thumb.setAttribute('poster', poster);
+            } else {
+                thumb.preload = 'metadata';
+                thumb.src = entry.src;
+            }
+            button.appendChild(thumb);
+        } else {
+            const thumb = document.createElement('img');
+            thumb.src = entry.thumb || entry.src;
+            thumb.alt = '';
+            thumb.loading = 'lazy';
+            thumb.draggable = false;
+            button.appendChild(thumb);
+        }
+
+        button.addEventListener('click', (event) => {
+            event.stopPropagation();
+            selectArchiveMedia(index);
+        });
+        strip.appendChild(button);
+    });
+}
+
+function refreshArchiveViewer() {
+    const project = archiveViewerProject;
+    if (!project) return;
+
+    const item = project.media[archiveViewerIndex];
+    const modal = document.getElementById('archiveMediaModal');
+    const img = document.getElementById('zoomedImage');
+    const video = document.getElementById('zoomedIllustrationVideo');
+    if (!modal || !img || !video) return;
+
+    renderArchiveViewerTabs();
+    renderArchiveViewerFrames();
+
+    modal.classList.add('is-loading');
+    const markReady = () => modal.classList.remove('is-loading');
+
+    video.pause();
+    video.removeAttribute('src');
+    video.removeAttribute('controls');
+    video.load();
+    img.removeAttribute('src');
+
+    if (archiveMediaType(item) === 'video') {
+        img.hidden = true;
+        video.hidden = false;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        if (item.controls) {
+            video.setAttribute('controls', '');
+        } else {
+            video.removeAttribute('controls');
+        }
+        video.addEventListener('loadeddata', markReady, { once: true });
+        video.addEventListener('error', markReady, { once: true });
+        video.src = item.src;
+        video.load();
+        video.play().catch(() => {});
+    } else {
+        video.hidden = true;
+        img.hidden = false;
+        img.alt = item.caption || project.title;
+        img.addEventListener('load', markReady, { once: true });
+        img.addEventListener('error', markReady, { once: true });
+        img.src = item.src;
+        if (img.complete && img.naturalWidth > 0) markReady();
+    }
 }

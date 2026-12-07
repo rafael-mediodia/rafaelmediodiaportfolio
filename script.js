@@ -57,12 +57,12 @@ function drainHomeVideoLoadQueue() {
     }
 }
 
-// Reuse motion.js list when available (motion.js loads before script.js on homepage)
+// Reuse archive studies list when available (archive.js loads before script.js on archive page)
 function getRandomMotionVideo() {
-    if (typeof motionVideos !== 'undefined' && motionVideos.length && typeof getMotionVideoSrc === 'function') {
-        return getMotionVideoSrc(motionVideos[Math.floor(Math.random() * motionVideos.length)]);
+    if (typeof archiveStudies !== 'undefined' && archiveStudies.length) {
+        return archiveStudies[Math.floor(Math.random() * archiveStudies.length)].src;
     }
-    return 'Motion/LOGO1-FULL.mp4';
+    return 'Archive/studies/LOGO1-FULL.mp4';
 }
 
 const projects = [
