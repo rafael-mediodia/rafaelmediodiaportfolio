@@ -31,7 +31,7 @@ function initProjectCaptions() {
             
             const captionEl = document.createElement('div');
             captionEl.className = 'project-image-caption';
-            captionEl.textContent = containerCaption;
+            captionEl.innerHTML = containerCaption;
             
             container.parentNode.insertBefore(wrapper, container);
             wrapper.appendChild(container);
@@ -59,7 +59,7 @@ function initProjectCaptions() {
         // Create caption element
         const captionEl = document.createElement('div');
         captionEl.className = 'project-image-caption';
-        captionEl.textContent = caption;
+        captionEl.innerHTML = caption;
         
         // Wrap the media element
         media.parentNode.insertBefore(wrapper, media);

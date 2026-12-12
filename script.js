@@ -67,6 +67,19 @@ function getRandomMotionVideo() {
 
 const projects = [
     {
+        id: 'project-risd-150-ident',
+        title: 'RISD 150th Anniversary Ident',
+        tabTitle: 'RISD 150 Ident',
+        subtitle: 'My contribution to the RISD 150th Anniversary ident series.',
+        page: 'projects/risd-150-ident.html',
+        skills: ['Motion design', 'Illustration'],
+        previewMedia: [
+            { src: 'RISD150-Ident/Project-Thumbnail/Thumbnail-Logo1x1.mp4', type: 'video' },
+            { src: 'RISD150-Ident/Project-Thumbnail/thumbnail-up.mp4', type: 'video' },
+            { src: 'RISD150-Ident/Project-Thumbnail/thumbnail-side.mp4', type: 'video' },
+        ],
+    },
+    {
         id: 'project-risd-gdees',
         title: "RISD GDee's",
         subtitle: 'Identity and motion for RISD Graphic Design\'s student showcase.',
@@ -421,7 +434,7 @@ function initGallery() {
         const fileTab = document.createElement('a');
         fileTab.className = 'design-jump-link home-file-tab';
         fileTab.href = `#design-${project.id}`;
-        fileTab.textContent = project.title;
+        fileTab.textContent = project.tabTitle || project.title;
         const fileTabColors = [
             'var(--accent-sky)',
             'var(--accent-green)',

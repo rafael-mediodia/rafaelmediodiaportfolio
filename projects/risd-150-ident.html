@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>RISD 150 Ident</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="preload" href="../ABCArealVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../styles.css?v=2">
+    <style>
+        .project-portrait-row--centered {
+            justify-items: center;
+        }
+
+        @media (min-width: 900px) {
+            .project-portrait-row--centered {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
+</head>
+<body class="project-risd150-page">
+
+    <div class="info-container">
+    </div>
+
+    <div class="project-text-panel">
+        <a href="../index.html" class="project-back-link">← back</a>
+        <div class="project-header">
+            <h1 class="project-title">RISD 150th Anniversary Ident</h1>
+            <div class="project-blurb">
+                <p>For Rhode Island School of Design's 150th anniversary, I designed and animated a vertically-aligned bumper with characters and vehicles inspired by Richard Scarry's "Cars, Trucks, and Things That Go."</p>
+            </div>
+        </div>
+
+        <ul class="project-meta">
+            <li>2026</li>
+            <li>Motion Designer</li>
+            <li>Illustrator</li>
+        </ul>
+    </div>
+
+    <div class="project-images-panel">
+        <div class="project-portrait-row project-portrait-row--centered">
+            <video class="project-video-portrait" data-src="../RISD150-Ident/Project-Page/RISD150-Idents_Mediodia_Rafael_v1.mp4" muted loop playsinline webkit-playsinline autoplay preload="metadata" data-modal-controls="true" data-caption='Full animation of the ident featured on the official RISD Instagram page. <a href="https://www.instagram.com/risd/" target="_blank" rel="noopener noreferrer">(click here)</a>'></video>
+        </div>
+        <div class="project-portrait-row project-portrait-row--centered">
+            <video class="project-video-portrait" data-src="../RISD150-Ident/Project-Page/PREVIEW-SIDE%204x5.mp4" muted loop playsinline webkit-playsinline autoplay preload="metadata" data-modal-controls="true" data-caption="Characters designed and animated for the side view of the ident."></video>
+        </div>
+        <div class="project-portrait-row project-portrait-row--centered">
+            <video class="project-video-portrait" data-src="../RISD150-Ident/Project-Page/thumbnail-up%204x5.mp4" muted loop playsinline webkit-playsinline autoplay preload="metadata" data-modal-controls="true" data-caption="Characters designed and animated for top view of the ident."></video>
+        </div>
+        <div class="project-portrait-row project-portrait-row--centered">
+            <video class="project-video-portrait" data-src="../RISD150-Ident/Project-Page/MAIN!%204x5.mp4" muted loop playsinline webkit-playsinline autoplay preload="metadata" data-modal-controls="true" data-caption="150th anniversary logo reveal animation."></video>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const videos = document.querySelectorAll('.project-images-panel video[data-src]');
+            const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+
+            const videoObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const video = entry.target;
+                        const videoSrc = video.getAttribute('data-src');
+                        if (!videoSrc) return;
+
+                        video.src = videoSrc;
+                        video.removeAttribute('data-src');
+
+                        if (isSafari) {
+                            video.preload = 'metadata';
+                            video.load();
+                            const playVideo = () => {
+                                video.play().catch(() => {});
+                            };
+                            if (video.readyState >= 3) {
+                                playVideo();
+                            } else {
+                                video.addEventListener('canplaythrough', playVideo, { once: true });
+                                video.addEventListener('loadeddata', playVideo, { once: true });
+                            }
+                        } else {
+                            video.load();
+                            video.addEventListener('loadeddata', () => {
+                                video.play().catch(() => {});
+                            }, { once: true });
+                        }
+
+                        videoObserver.unobserve(video);
+                    }
+                });
+            }, { rootMargin: '100px' });
+
+            videos.forEach(video => videoObserver.observe(video));
+        });
+    </script>
+
+    <div class="image-zoom-modal" id="imageZoomModal">
+        <div class="image-zoom-close" id="imageZoomClose"></div>
+        <div class="image-zoom-container">
+            <img id="zoomedImage" alt="Project Image">
+        </div>
+    </div>
+
+    <div class="video-zoom-modal" id="videoZoomModal">
+        <div class="video-zoom-close" id="videoZoomClose"></div>
+        <div class="video-zoom-container">
+            <video id="zoomedVideo" muted loop playsinline webkit-playsinline></video>
+        </div>
+    </div>
+
+    <script src="../sidebar.js" defer></script>
+    <script src="../project-zoom.js" defer></script>
+    <script src="../project-captions.js?v=2" defer></script>
+</body>
+</html>

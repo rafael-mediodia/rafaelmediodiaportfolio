@@ -1,5 +1,6 @@
 const illustrations = [
     { file: 'up and up.jpg', thumb: 'thumbs/up-and-up.jpg', w: 2778, h: 1940, tooltip: 'Up and Up', filters: ['still', '2d'], format: 'Still / 2D' },
+    { file: 'The Cannoli Mage.JPG', thumb: 'thumbs/The-Cannoli-Mage.jpg', w: 1800, h: 1275, tooltip: 'The Cannoli Mage', filters: ['still', '2d'], format: 'Still / 2D' },
     {
         file: 'bearlookingdown.png',
         thumb: 'thumbs/bearlookingdown.jpg',

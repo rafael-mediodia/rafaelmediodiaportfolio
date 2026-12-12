@@ -3274,6 +3274,24 @@ body:has(.project-images-panel) .project-back-link {
     height: 100%;
 }
 
+body.home-page .gallery--list .home-project-card[data-project-id='project-risd-150-ident'] .home-project-media-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    align-items: start;
+}
+
+body.home-page .gallery--list .home-project-card[data-project-id='project-risd-150-ident'] .home-project-media-strip .home-project-media:nth-child(n) {
+    grid-column: auto;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+}
+
+body.home-page .gallery--list .home-project-card[data-project-id='project-risd-150-ident'] .home-project-media-strip .home-project-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .gallery--list .home-project-card[data-project-id='project-risd-gdees'] .home-project-media-strip {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.316fr);
     align-items: stretch;
@@ -5402,6 +5420,7 @@ video:not([controls])::-webkit-media-controls-play-button {
 
 .project-blurb a,
 .project-text a,
+.project-image-caption a,
 .writing-chapter a {
     color: inherit;
     text-decoration: underline;
