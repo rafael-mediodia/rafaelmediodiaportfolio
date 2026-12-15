@@ -4434,6 +4434,7 @@ body.home-page .gallery--list .home-project-card[data-project-id='project-risd-1
     box-shadow: none;
     transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
     background: #000;
+    content-visibility: auto;
 }
 
 .motion-video-item:hover,

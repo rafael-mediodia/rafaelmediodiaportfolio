@@ -41,6 +41,7 @@ const archiveProjects = [
             { src: 'Archive/projects/bounce-museum/BounceThumbnail.mp4', poster: archivePoster('BounceThumbnail.jpg'), ratio: '5 / 4' },
         ],
         media: [
+            { src: 'Archive/projects/bounce-museum/BounceThumbnail2.mp4', label: 'Thumbnail Alt', caption: 'Alternate thumbnail cut.' },
             { src: 'Archive/projects/bounce-museum/bouncemuseum.mp4', label: 'Intro', caption: 'Intro motion emphasizing elasticity.' },
             { src: 'Archive/projects/bounce-museum/bounce-Signage.mp4', label: 'Signage', caption: 'Signage design applications for the museum.' },
             { src: 'Archive/projects/bounce-museum/Stationery.mp4', label: 'Stationery', caption: 'Stationery design system for administrative use.' },
@@ -93,6 +94,11 @@ const archiveExternal = [
 
 // Motion studies — single-asset clips that open in the video zoom viewer.
 const archiveStudies = [
+    { src: 'Archive/Clayletter_Knight.MP4', poster: archivePoster('Clayletter_Knight.jpg'), tooltip: 'Clayletter Knight', featured: true },
+    { src: 'Archive/keyvisualmotion_andteam.MP4', poster: archivePoster('keyvisualmotion_andteam.jpg'), tooltip: 'Key Visual Motion', featured: true },
+    { src: 'Archive/runningalong.MP4', poster: archivePoster('runningalong.jpg'), tooltip: 'Running Along', featured: true },
+    { src: 'Archive/swordfight.MP4', poster: archivePoster('swordfight.jpg'), tooltip: 'Sword Fight', featured: true },
+    { src: 'Archive/watchingfromthewindow.MP4', poster: archivePoster('watchingfromthewindow.jpg'), ratio: '4 / 3', tooltip: 'Watching From The Window', featured: true },
     { src: 'Archive/studies/LexingtonLegends-Loading-Mascot.gif', ratio: '1 / 1', tooltip: 'Lexington Legends Loading Mascot' },
     { src: 'Archive/studies/MYCELIUM_TITLECARD.mp4', poster: archivePoster('MYCELIUM_TITLECARD.jpg'), tooltip: 'Mycelium Title Card', tooltipSubtitle: 'Film title for MYCELIUM, by Veronica Egas.' },
     { src: 'Archive/studies/BrownUniversity_HaloHaloweenCollabwithNadineMacapagal.mp4', poster: archivePoster('BrownUniversity_HaloHaloweenCollabwithNadineMacapagal.jpg'), ratio: '1040 / 1908', tooltip: 'Brown University Halloween Collab' },

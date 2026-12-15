@@ -1,5 +1,7 @@
 // Archive content lives in archive.js (archiveProjects, archiveExternal, archiveStudies).
 
+const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+
 function prefersHoverPreview() {
     return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 }
@@ -8,7 +10,7 @@ let motionInitialized = false;
 let motionArchiveTooltip = null;
 let activeArchiveVideoLoads = 0;
 const archiveVideoLoadQueue = [];
-const MAX_ARCHIVE_VIDEO_LOADS = 1;
+const MAX_ARCHIVE_VIDEO_LOADS = 3;
 
 function scheduleMotionWork(fn) {
     if ('requestIdleCallback' in window) {
@@ -26,7 +28,45 @@ function bootMotion() {
     }
     scheduleMotionWork(() => {
         initMotionGallery();
+        if (isSafari) initArchivePlayAll();
     });
+}
+
+function initArchivePlayAll() {
+    const overlay = document.getElementById('safariPlayOverlay');
+    const playAllButton = document.getElementById('safariPlayAll');
+
+    const playAllVideos = () => {
+        document.querySelectorAll('#motionGallery video').forEach((video) => {
+            const rect = video.getBoundingClientRect();
+            const inView = rect.bottom > 0 && rect.top < window.innerHeight + 200;
+            if (!inView) return;
+            playLazyArchiveVideo(video, { prioritize: true });
+        });
+        localStorage.setItem('safariVideosPlayed', 'true');
+    };
+
+    const hasVisitedBefore = localStorage.getItem('safariHasVisited') === 'true';
+    const hasPlayedBefore = localStorage.getItem('safariVideosPlayed') === 'true';
+    localStorage.setItem('safariHasVisited', 'true');
+
+    if (hasVisitedBefore) {
+        if (overlay) overlay.style.display = 'none';
+        if (hasPlayedBefore) {
+            setTimeout(playAllVideos, 500);
+        }
+    } else if (overlay) {
+        overlay.style.display = 'flex';
+        overlay.querySelector('.safari-play-button')?.addEventListener('click', () => {
+            playAllVideos();
+            overlay.style.display = 'none';
+        });
+    }
+
+    if (playAllButton) {
+        playAllButton.style.display = 'block';
+        playAllButton.addEventListener('click', playAllVideos);
+    }
 }
 
 function initMotionVisibilityHandler() {
@@ -253,6 +293,40 @@ function initMotionGallery() {
         return video;
     };
 
+    const appendArchiveStudy = (videoData, studyIndex) => {
+        const videoSrc = videoData.src;
+        const tooltipText = videoData.tooltip || 'More Motion';
+        const isImage = archiveMediaType(videoData) === 'image';
+
+        const videoContainer = document.createElement('div');
+        videoContainer.className = 'motion-video-item';
+        if (isImage) {
+            videoContainer.dataset.archiveStudyIndex = String(studyIndex);
+        } else {
+            videoContainer.dataset.videoSrc = videoSrc;
+        }
+        videoContainer.dataset.tooltip = tooltipText;
+        videoContainer.setAttribute('role', 'button');
+        videoContainer.setAttribute('aria-label', `Open ${tooltipText}`);
+        videoContainer.tabIndex = 0;
+        if (videoData.ratio) videoContainer.style.aspectRatio = videoData.ratio;
+        if (videoData.tooltipSubtitle) {
+            videoContainer.dataset.tooltipSubtitle = videoData.tooltipSubtitle;
+        }
+
+        const media = createThumbMedia(videoData);
+        videoContainer.appendChild(media);
+        appendArchiveItem(videoContainer);
+        syncArchiveItemRatio(videoContainer);
+        if (media.tagName === 'VIDEO') {
+            bindArchivePreviewInteraction(media, { heavy: true });
+        }
+    };
+
+    archiveStudies.forEach((videoData, studyIndex) => {
+        if (videoData.featured) appendArchiveStudy(videoData, studyIndex);
+    });
+
     archiveProjects.forEach((project) => {
         project.thumbs.forEach((thumb) => {
             const item = document.createElement('div');
@@ -299,33 +373,7 @@ function initMotionGallery() {
     });
 
     archiveStudies.forEach((videoData, studyIndex) => {
-        const videoSrc = videoData.src;
-        const tooltipText = videoData.tooltip || 'More Motion';
-        const isImage = archiveMediaType(videoData) === 'image';
-
-        const videoContainer = document.createElement('div');
-        videoContainer.className = 'motion-video-item';
-        if (isImage) {
-            videoContainer.dataset.archiveStudyIndex = String(studyIndex);
-        } else {
-            videoContainer.dataset.videoSrc = videoSrc;
-        }
-        videoContainer.dataset.tooltip = tooltipText;
-        videoContainer.setAttribute('role', 'button');
-        videoContainer.setAttribute('aria-label', `Open ${tooltipText}`);
-        videoContainer.tabIndex = 0;
-        if (videoData.ratio) videoContainer.style.aspectRatio = videoData.ratio;
-        if (videoData.tooltipSubtitle) {
-            videoContainer.dataset.tooltipSubtitle = videoData.tooltipSubtitle;
-        }
-
-        const media = createThumbMedia(videoData);
-        videoContainer.appendChild(media);
-        appendArchiveItem(videoContainer);
-        syncArchiveItemRatio(videoContainer);
-        if (media.tagName === 'VIDEO') {
-            bindArchivePreviewInteraction(media, { heavy: true });
-        }
+        if (!videoData.featured) appendArchiveStudy(videoData, studyIndex);
     });
 
     columns.forEach((column) => gallery.appendChild(column));
