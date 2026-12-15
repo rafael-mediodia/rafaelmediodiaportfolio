@@ -30,6 +30,7 @@ const illustrations = [
         ],
     },
     { file: 'daydream.jpg', thumb: 'daydream.jpg', w: 1275, h: 1800, tooltip: 'Daydream', filters: ['still', '2d'], format: 'Still / 2D' },
+    { file: 'mixedreviews.jpg', thumb: 'thumbs/mixedreviews.jpg', w: 1536, h: 700, tooltip: 'Mixed Reviews', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'a little nervous.mp4', thumb: 'thumbs/a-little-nervous.gif', w: 3840, h: 2160, tooltip: 'A Little Nervous', filters: ['moving', '2d'], format: 'Moving / 2D', media: 'video' },
     { file: 'The-Arrival_vector illustration.png', thumb: 'thumbs/The-Arrival.jpg', w: 1500, h: 1200, tooltip: 'The Arrival', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'Birt and Wirm.jpg', thumb: 'thumbs/Birt-and-Wirm.jpg', w: 2550, h: 3300, tooltip: 'Birt and Wirm', filters: ['still', '2d'], format: 'Still / 2D' },
@@ -48,7 +49,6 @@ const illustrations = [
     { file: 'hole_in_the_wall.jpg', thumb: 'thumbs/hole_in_the_wall.jpg', w: 2400, h: 3000, tooltip: 'Hole in the Wall', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'BrownPoliticalReview_Haronian.PNG', thumb: 'thumbs/BrownPoliticalReview_Haronian.jpg', w: 1080, h: 1350, tooltip: 'Brown Political Review Illustration', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'achat.mp4', thumb: 'thumbs/achat.jpg', w: 960, h: 540, tooltip: 'A Chat', filters: ['moving', '2d'], format: 'Moving / 2D', media: 'video' },
-    { file: 'Friendly Creature Jaunt.jpg', thumb: 'thumbs/Friendly-Creature-Jaunt.jpg', w: 3000, h: 2400, tooltip: 'Friendly Creature Jaunt', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'rockplaydate.mp4', thumb: 'thumbs/rockplaydate.jpg', w: 960, h: 767, tooltip: 'Rock Playdate', filters: ['moving', '3d'], format: 'Moving / 3D', media: 'video' },
     { file: 'frogs.jpg', thumb: 'thumbs/frogs.jpg', w: 2100, h: 1500, tooltip: 'Frogs In The Bogs', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'Car3.png', thumb: 'thumbs/Car3.jpg', w: 2700, h: 2160, tooltip: 'Bumpy Road', filters: ['still', '2d', '3d'], format: 'Still / 2D + 3D' },
@@ -56,7 +56,6 @@ const illustrations = [
     { file: 'Doggy Graduation.PNG', thumb: 'thumbs/Doggy-Graduation.jpg', w: 2550, h: 3300, tooltip: 'Doggy Graduation', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'theyrefloatingaround.mp4', thumb: 'thumbs/theyrefloatingaround.jpg', w: 960, h: 540, tooltip: "They're Floating Around", filters: ['moving', '2d'], format: 'Moving / 2D', media: 'video' },
     { file: 'WaitingROom.png', thumb: 'thumbs/WaitingROom.jpg', w: 1452, h: 1122, tooltip: 'Waiting Room', filters: ['still', '2d'], format: 'Still / 2D' },
-    { file: 'IMG_7604.PNG', thumb: 'thumbs/IMG_7604.jpg', w: 3300, h: 5100, tooltip: 'Tudu Fish', filters: ['still', '2d'], format: 'Still / 2D' },
 ];
 
 let illustrationsInitialized = false;
@@ -227,6 +226,9 @@ function initIllustrationsGallery() {
         imageContainer.dataset.format = imageData.format || 'Illustration';
         imageContainer.dataset.filters = filters.join(' ');
         imageContainer.dataset.index = String(index);
+        if (imageData.w && imageData.h) {
+            imageContainer.dataset.aspect = String(imageData.h / imageData.w);
+        }
         imageContainer.setAttribute('aria-label', viewCount > 1 ? `View ${title}, ${viewCount} views` : `View ${title}`);
 
         const mediaEl = document.createElement('img');
@@ -327,9 +329,13 @@ function placeIllustrationColumns(gallery, items) {
     }
 
     columns.forEach((column) => column.replaceChildren());
+    const columnHeights = [0, 0];
     items.forEach((item, index) => {
         item.style.setProperty('--nav-color', illustrationTabColors[index % illustrationTabColors.length]);
-        columns[index % 2].appendChild(item);
+        const weight = parseFloat(item.dataset.aspect) || 1;
+        const target = columnHeights[0] <= columnHeights[1] ? 0 : 1;
+        columnHeights[target] += weight;
+        columns[target].appendChild(item);
     });
 }
 
