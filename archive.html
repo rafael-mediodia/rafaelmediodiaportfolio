@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Archive - Rafael Mediodia</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preload" href="ABCArealVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="archive-page">
+    <div class="info-container">
+    </div>
+
+    <main class="gallery-container standalone-archive-page motion-archive-page">
+        <div class="motion-gallery motion-gallery--archive" id="motionGallery"></div>
+    </main>
+
+    <div class="video-zoom-modal" id="videoZoomModal">
+        <div class="video-zoom-close" id="videoZoomClose"></div>
+        <div class="video-zoom-container">
+            <video id="zoomedVideo" controls></video>
+        </div>
+    </div>
+
+    <div class="image-zoom-modal archive-media-modal" id="archiveMediaModal" role="dialog" aria-modal="true" aria-labelledby="archiveZoomTitle" aria-hidden="true">
+        <button type="button" class="image-zoom-close" id="archiveMediaClose" aria-label="Close"></button>
+        <button type="button" class="image-zoom-nav image-zoom-nav--prev" id="archiveMediaPrev" aria-label="Previous item">&#8592;</button>
+        <button type="button" class="image-zoom-nav image-zoom-nav--next" id="archiveMediaNext" aria-label="Next item">&#8594;</button>
+
+        <div class="image-zoom-stage">
+            <div class="image-zoom-container">
+                <div class="image-zoom-tabs">
+                    <p class="image-zoom-tab image-zoom-title" id="archiveZoomTitle"></p>
+                    <div class="image-zoom-frame-tabs" id="archiveZoomFrameTabs" hidden></div>
+                </div>
+                <img id="zoomedImage" alt="" hidden>
+                <video id="zoomedIllustrationVideo" muted loop playsinline webkit-playsinline preload="metadata" hidden></video>
+            </div>
+            <div class="image-zoom-frames" id="archiveZoomFrames" role="group" aria-label="Project media" hidden></div>
+        </div>
+    </div>
+
+    <div class="safari-play-overlay" id="safariPlayOverlay">
+        <button class="safari-play-button">click to play videos for safari users!</button>
+    </div>
+
+    <button class="safari-play-all-button" id="safariPlayAll" style="display: none;">PLAY ALL</button>
+
+    <script src="sidebar.js" defer></script>
+    <script src="archive.js" defer></script>
+    <script src="archive-motion.js" defer></script>
+</body>
+</html>

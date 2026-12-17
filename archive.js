@@ -1,5 +1,5 @@
 /*
- * Archive content — everything rendered on motion.html (the Archive page).
+ * Archive content — everything rendered on archive.html (the Archive page).
  *
  * To add work:
  *   - Drop media files under Archive/ (studies/, projects/<name>/, posters/).
@@ -78,6 +78,19 @@ const archiveProjects = [
             { src: 'Archive/projects/mohawk-rebrand/Website_Layout.png', label: 'Website Layout' },
         ],
     },
+    {
+        id: 'garden-sigils',
+        title: 'Garden Sigils',
+        description: 'Sigil studies in three color treatments.',
+        thumbs: [
+            { src: 'Archive/studies/garden sigils_Thorn.PNG', ratio: '2388 / 1444' },
+        ],
+        media: [
+            { src: 'Archive/studies/garden sigils_Thorn.PNG', label: 'Thorn', caption: 'Thorn color treatment.' },
+            { src: 'Archive/studies/garden sigils_Petal.PNG', label: 'Petal', caption: 'Petal color treatment.' },
+            { src: 'Archive/studies/garden sigils_BW.PNG', label: 'BW', caption: 'Black and white treatment.' },
+        ],
+    },
 ];
 
 // Thumbnails that link out to external sites (e.g. Vimeo).
@@ -100,26 +113,36 @@ const archiveStudies = [
     { src: 'Archive/swordfight.MP4', poster: archivePoster('swordfight.jpg'), tooltip: 'Sword Fight', featured: true },
     { src: 'Archive/watchingfromthewindow.MP4', poster: archivePoster('watchingfromthewindow.jpg'), ratio: '4 / 3', tooltip: 'Watching From The Window', featured: true },
     { src: 'Archive/studies/LexingtonLegends-Loading-Mascot.gif', ratio: '1 / 1', tooltip: 'Lexington Legends Loading Mascot' },
+    { src: 'Archive/studies/Birt and Wirm.jpg', ratio: '2550 / 3300', tooltip: 'Birt and Wirm' },
     { src: 'Archive/studies/MYCELIUM_TITLECARD.mp4', poster: archivePoster('MYCELIUM_TITLECARD.jpg'), tooltip: 'Mycelium Title Card', tooltipSubtitle: 'Film title for MYCELIUM, by Veronica Egas.' },
     { src: 'Archive/studies/BrownUniversity_HaloHaloweenCollabwithNadineMacapagal.mp4', poster: archivePoster('BrownUniversity_HaloHaloweenCollabwithNadineMacapagal.jpg'), ratio: '1040 / 1908', tooltip: 'Brown University Halloween Collab' },
+    { src: 'Archive/studies/The_Stonecreature.jpg', ratio: '3000 / 2400', tooltip: 'Stone Creature' },
     { src: 'Archive/studies/CHASINGSUNSETS.mp4', poster: archivePoster('CHASINGSUNSETS.jpg'), tooltip: 'Chasing Sunsets', tooltipSubtitle: 'Film title card for Chasing Sunsets, by Veronica Egas.' },
     { src: 'Archive/studies/LOGO1-FULL.mp4', poster: archivePoster('LOGO1-FULL.jpg'), tooltip: 'Cortis Fan Motion' },
+    { src: 'Archive/studies/The-Arrival_vector illustration.png', ratio: '1500 / 1200', tooltip: 'The Arrival' },
     { src: 'Archive/studies/LOGO2-FULL.mp4', poster: archivePoster('LOGO2-FULL.jpg'), tooltip: 'Cortis Fan Motion' },
     { src: 'Archive/studies/Whats at the core.mp4', poster: archivePoster('Whats-at-the-core.jpg'), tooltip: 'Whats At The Core' },
+    { src: 'Archive/studies/Use_Your_Clues.jpg', ratio: '3000 / 2400', tooltip: 'Use Your Clues' },
     { src: 'Archive/studies/Comp 2.mp4', poster: archivePoster('Comp-2.jpg'), tooltip: 'Bracketfly' },
     { src: 'Archive/studies/Comp 3.mp4', poster: archivePoster('Comp-3.jpg'), tooltip: 'Face To Face' },
+    { src: 'Archive/studies/achat.mp4', poster: archivePoster('achat.jpg'), ratio: '960 / 540', tooltip: 'A Chat' },
     { src: 'Archive/studies/RAFAELMEDIODIA_FORMINMOTION.mp4', poster: archivePoster('RAFAELMEDIODIA_FORMINMOTION.jpg'), tooltip: 'Graphic Design Show' },
     { src: 'Archive/studies/2nd Ad.mp4', poster: archivePoster('2nd-Ad.jpg'), tooltip: 'Jazz TV Ad' },
+    { src: 'Archive/studies/The Wizard Is That Way.jpg', ratio: '3000 / 2400', tooltip: 'The Wizard Is That Way' },
     { src: 'Archive/studies/Bubbles (2).mp4', poster: archivePoster('Bubbles-2.jpg'), ratio: '996 / 616', tooltip: 'Particles' },
     { src: 'Archive/studies/RAFAELMEDIODIA_ASSIGNMENT4_COLORLIGHTSHADOW.mp4', poster: archivePoster('RAFAELMEDIODIA_ASSIGNMENT4_COLORLIGHTSHADOW.jpg'), ratio: '9 / 16', tooltip: 'RISD Museum Show' },
+    { src: 'Archive/studies/WaitingROom.png', ratio: '1452 / 1122', tooltip: 'Waiting Room' },
     { src: 'Archive/studies/Chemistry.mp4', poster: archivePoster('Chemistry.jpg'), ratio: '1 / 1', tooltip: 'Movement Exploration' },
     { src: 'Archive/studies/MagicalMischief.mp4', poster: archivePoster('MagicalMischief.jpg'), tooltip: 'Magical Mischief' },
+    { src: 'Archive/studies/Doggy Graduation.PNG', ratio: '2550 / 3300', tooltip: 'Doggy Graduation' },
     { src: 'Archive/studies/fuzzyworms.mp4', poster: archivePoster('fuzzyworms.jpg'), tooltip: 'Fuzzy Worms' },
     { src: 'Archive/studies/CavalryAnimation_Lines.mp4', poster: archivePoster('CavalryAnimation_Lines.jpg'), ratio: '1 / 1', tooltip: 'Cavalry Animation: Lines' },
     { src: 'Archive/studies/newstar!studio.mp4', poster: archivePoster('newstar-studio.jpg'), tooltip: 'New Star Studio' },
+    { src: 'Archive/studies/theyrefloatingaround.mp4', poster: archivePoster('theyrefloatingaround.jpg'), ratio: '960 / 540', tooltip: "They're Floating Around" },
     { src: 'Archive/studies/StudioRafael.mp4', poster: archivePoster('StudioRafael.jpg'), tooltip: 'Studio Rafael' },
     { src: 'Archive/studies/EXPIRATIONDATE-POST-GREEN.mp4', poster: archivePoster('EXPIRATIONDATE-POST-GREEN.jpg'), ratio: '1 / 1', tooltip: 'Expiration Date' },
     { src: 'Archive/studies/DingDongProductions.mp4', poster: archivePoster('DingDongProductions.jpg'), tooltip: 'Ding Dong Productions' },
+    { src: 'Archive/studies/City_Monster.jpg', ratio: '3000 / 2400', tooltip: 'City Monster' },
     { src: 'Archive/studies/Masscard_ProductOverview.mp4', poster: archivePoster('Masscard_ProductOverview.jpg'), tooltip: 'Masscard Product Overview' },
     { src: 'Archive/studies/CavalryAnimation_Stars.mp4', poster: archivePoster('CavalryAnimation_Stars.jpg'), ratio: '1 / 1', tooltip: 'Cavalry Animation: Stars' },
     { src: 'Archive/studies/cutitout.mp4', poster: archivePoster('cutitout.jpg'), tooltip: 'Cut It Out' },

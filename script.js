@@ -80,18 +80,6 @@ const projects = [
         ],
     },
     {
-        id: 'project-risd-gdees',
-        title: "RISD GDee's",
-        subtitle: 'Identity and motion for RISD Graphic Design\'s student showcase.',
-        thumbnail: null,
-        page: 'projects/risd-gdees.html',
-        skills: ['Identity', 'Motion system', 'Event graphics', 'Art direction'],
-        previewMedia: [
-            { src: "RISDGDee's/16 by 9 reel.mp4", type: 'video' },
-            { src: "RISDGDee's/storyreel.mp4", type: 'video', portrait: true },
-        ],
-    },
-    {
         id: 'project-pinoy-plus',
         title: 'Pinoy Plus',
         subtitle: 'A campaign and web experience for mga Pinoy creatives.',
@@ -102,6 +90,18 @@ const projects = [
             { src: 'PinoyPlus/Instagram Posts.mp4', type: 'video' },
             { src: 'PinoyPlus/PinoyPlusDocuIntros.mp4', type: 'video' },
             { src: 'PinoyPlus/PinoyPlus_Signage_1.png', type: 'image' },
+        ],
+    },
+    {
+        id: 'project-risd-gdees',
+        title: "RISD GDee's",
+        subtitle: 'Identity and motion for RISD Graphic Design\'s student showcase.',
+        thumbnail: null,
+        page: 'projects/risd-gdees.html',
+        skills: ['Identity', 'Motion system', 'Event graphics', 'Art direction'],
+        previewMedia: [
+            { src: "RISDGDee's/16 by 9 reel.mp4", type: 'video' },
+            { src: "RISDGDee's/storyreel.mp4", type: 'video', portrait: true },
         ],
     },
     {
@@ -199,7 +199,7 @@ function initHomeViewFilter() {
         } catch (_) {
             /* storage unavailable */
         }
-        return 'file';
+        return 'scroll';
     };
 
     const apply = (next, persist) => {

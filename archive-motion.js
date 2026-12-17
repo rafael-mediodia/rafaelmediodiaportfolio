@@ -264,10 +264,23 @@ function initMotionGallery() {
         column.className = 'motion-column';
         return column;
     });
-    let columnIndex = 0;
-    const appendArchiveItem = (el) => {
-        columns[columnIndex % columns.length].appendChild(el);
-        columnIndex += 1;
+    const archiveItems = [];
+    const queueArchiveItem = (el, ratio, probeSrc) => {
+        archiveItems.push({ el, ratio, probeSrc });
+    };
+    const probeImageRatio = (src) => new Promise((resolve) => {
+        const probe = new Image();
+        probe.onload = () => resolve(probe.naturalWidth > 0 ? probe.naturalHeight / probe.naturalWidth : null);
+        probe.onerror = () => resolve(null);
+        probe.src = src;
+    });
+    const resolveArchiveWeight = ({ ratio, probeSrc }) => {
+        const parts = (ratio || '').split('/').map((n) => parseFloat(n));
+        if (parts.length === 2 && parts[0] > 0 && parts[1] > 0) {
+            return Promise.resolve(parts[1] / parts[0]);
+        }
+        if (!probeSrc) return Promise.resolve(9 / 16);
+        return probeImageRatio(probeSrc).then((r) => (r ? r : 9 / 16));
     };
 
     const createThumbMedia = (thumb) => {
@@ -316,7 +329,7 @@ function initMotionGallery() {
 
         const media = createThumbMedia(videoData);
         videoContainer.appendChild(media);
-        appendArchiveItem(videoContainer);
+        queueArchiveItem(videoContainer, videoData.ratio, isImage ? videoSrc : videoData.poster);
         syncArchiveItemRatio(videoContainer);
         if (media.tagName === 'VIDEO') {
             bindArchivePreviewInteraction(media, { heavy: true });
@@ -342,7 +355,7 @@ function initMotionGallery() {
             const media = createThumbMedia(thumb);
             if (archiveMediaType(thumb) !== 'image' && thumb.heavy) media.dataset.heavy = 'true';
             item.appendChild(media);
-            appendArchiveItem(item);
+            queueArchiveItem(item, thumb.ratio, archiveMediaType(thumb) === 'image' ? thumb.src : thumb.poster);
             syncArchiveItemRatio(item);
             if (media.tagName === 'VIDEO') {
                 bindArchivePreviewInteraction(media, { heavy: !!thumb.heavy });
@@ -364,7 +377,7 @@ function initMotionGallery() {
 
             const media = createThumbMedia(thumb);
             link.appendChild(media);
-            appendArchiveItem(link);
+            queueArchiveItem(link, thumb.ratio, archiveMediaType(thumb) === 'image' ? thumb.src : thumb.poster);
             syncArchiveItemRatio(link);
             if (media.tagName === 'VIDEO') {
                 bindArchivePreviewInteraction(media, {});
@@ -376,7 +389,17 @@ function initMotionGallery() {
         if (!videoData.featured) appendArchiveStudy(videoData, studyIndex);
     });
 
-    columns.forEach((column) => gallery.appendChild(column));
+    Promise.all(archiveItems.map((item) =>
+        resolveArchiveWeight(item).then((weight) => ({ el: item.el, weight }))
+    )).then((weightedItems) => {
+        const columnHeights = [0, 0, 0];
+        weightedItems.forEach(({ el, weight }) => {
+            const target = columnHeights.indexOf(Math.min(...columnHeights));
+            columnHeights[target] += weight;
+            columns[target].appendChild(el);
+        });
+        columns.forEach((column) => gallery.appendChild(column));
+    });
 
     gallery.addEventListener('mouseover', (e) => {
         const item = e.target.closest('.motion-video-item');

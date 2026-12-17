@@ -200,7 +200,7 @@ function buildSidebarHTML(prefix, currentPath = window.location.pathname) {
     const recognition = getSidebarRecognition();
     const isIllustrationPage = currentPath.includes('/illustration/');
     const isTypefacesPage = currentPath.includes('typefaces.html');
-    const isArchivePage = currentPath.includes('motion.html');
+    const isArchivePage = currentPath.includes('archive.html');
     const designCurrent = isIllustrationPage || isTypefacesPage || isArchivePage ? '' : ' info-portfolio-link--active';
     const illustrationCurrent = isIllustrationPage ? ' info-portfolio-link--active' : '';
     const typefacesCurrent = isTypefacesPage ? ' info-portfolio-link--active' : '';
@@ -218,7 +218,7 @@ function buildSidebarHTML(prefix, currentPath = window.location.pathname) {
                 <a href="${prefix}index.html" class="info-portfolio-link${designCurrent}"${designAria}>Design</a>
                 <a href="${prefix}illustration/" class="info-portfolio-link${illustrationCurrent}"${illustrationAria}>Illustration</a>
                 <a href="${prefix}typefaces.html" class="info-portfolio-link${typefacesCurrent}"${typefacesAria}>Typefaces</a>
-                <a href="${prefix}motion.html" class="info-portfolio-link${archiveCurrent}"${archiveAria}>Archive</a>
+                <a href="${prefix}archive.html" class="info-portfolio-link${archiveCurrent}"${archiveAria}>Archive</a>
                 <button type="button" class="info-sidebar-toggle" aria-expanded="false" aria-controls="infoSidebarInner">
                     <span class="info-sidebar-toggle-label">Rafael Mediodia</span>
                 </button>
