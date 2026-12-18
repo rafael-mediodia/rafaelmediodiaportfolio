@@ -1,6 +1,6 @@
 const illustrations = [
     { file: 'up and up.jpg', thumb: 'thumbs/up-and-up.jpg', w: 2778, h: 1940, tooltip: 'Up and Up', filters: ['still', '2d'], format: 'Still / 2D' },
-    { file: 'Weighted_FINAL@300x-100.jpg', thumb: 'thumbs/Weighted_FINAL_300x-100.jpg', w: 4500, h: 6929, tooltip: 'Weighted', filters: ['still', '2d'], format: 'Still / 2D' },
+    { file: 'Weighted_FINAL@300x-100.jpg', thumb: 'thumbs/Weighted_FINAL_300x-100.jpg', w: 4501, h: 6930, tooltip: 'Weighted', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'The Cannoli Mage.JPG', thumb: 'thumbs/The-Cannoli-Mage.jpg', w: 1800, h: 1275, tooltip: 'The Cannoli Mage', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'rockplaydate.mp4', thumb: 'thumbs/rockplaydate.jpg', w: 960, h: 767, tooltip: 'Rock Playdate', filters: ['moving', '3d'], format: 'Moving / 3D', media: 'video' },
     {
