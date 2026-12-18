@@ -1,5 +1,6 @@
 const illustrations = [
     { file: 'up and up.jpg', thumb: 'thumbs/up-and-up.jpg', w: 2778, h: 1940, tooltip: 'Up and Up', filters: ['still', '2d'], format: 'Still / 2D' },
+    { file: 'Weighted_FINAL@300x-100.jpg', thumb: 'thumbs/Weighted_FINAL_300x-100.jpg', w: 4500, h: 6929, tooltip: 'Weighted', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'The Cannoli Mage.JPG', thumb: 'thumbs/The-Cannoli-Mage.jpg', w: 1800, h: 1275, tooltip: 'The Cannoli Mage', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'rockplaydate.mp4', thumb: 'thumbs/rockplaydate.jpg', w: 960, h: 767, tooltip: 'Rock Playdate', filters: ['moving', '3d'], format: 'Moving / 3D', media: 'video' },
     {
@@ -19,7 +20,6 @@ const illustrations = [
     { file: 'daydream.jpg', thumb: 'daydream.jpg', w: 1275, h: 1800, tooltip: 'Daydream', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'mixedreviews.jpg', thumb: 'thumbs/mixedreviews.jpg', w: 1536, h: 700, tooltip: 'Mixed Reviews', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'a little nervous.mp4', thumb: 'thumbs/a-little-nervous.gif', w: 3840, h: 2160, tooltip: 'A Little Nervous', filters: ['moving', '2d'], format: 'Moving / 2D', media: 'video' },
-    { file: 'Robots Chatting_Vector.png', thumb: 'thumbs/Robots-Chatting-Vector.jpg', w: 8001, h: 4500, tooltip: 'Robots Chatting', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'Pamahaw.jpg', thumb: 'thumbs/Pamahaw.jpg', w: 2550, h: 3300, tooltip: 'Pamahaw', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'celly and blobert.jpg', thumb: 'thumbs/celly-and-blobert.jpg', w: 2778, h: 1940, tooltip: 'Celly and Blobert', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'Exploration.jpg', thumb: 'thumbs/Exploration.jpg', w: 3000, h: 2400, tooltip: 'Exploration', filters: ['still', '2d'], format: 'Still / 2D' },
