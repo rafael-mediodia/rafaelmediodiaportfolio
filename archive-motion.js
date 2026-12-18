@@ -265,28 +265,25 @@ function initMotionGallery() {
         return column;
     });
     const archiveItems = [];
-    const queueArchiveItem = (el, ratio, probeSrc) => {
-        archiveItems.push({ el, ratio, probeSrc });
+    const queueArchiveItem = (el, ratio) => {
+        archiveItems.push({ el, ratio });
     };
-    const probeImageRatio = (src) => new Promise((resolve) => {
-        const probe = new Image();
-        probe.onload = () => resolve(probe.naturalWidth > 0 ? probe.naturalHeight / probe.naturalWidth : null);
-        probe.onerror = () => resolve(null);
-        probe.src = src;
-    });
-    const resolveArchiveWeight = ({ ratio, probeSrc }) => {
+    // Column weights come from the declared `ratio` only — probing each
+    // media file's natural size forced ~30 full image downloads before the
+    // gallery could render. Items without a ratio fall back to 16:9 and
+    // syncArchiveItemRatio() corrects the cell shape once media loads.
+    const resolveArchiveWeight = ({ ratio }) => {
         const parts = (ratio || '').split('/').map((n) => parseFloat(n));
         if (parts.length === 2 && parts[0] > 0 && parts[1] > 0) {
             return Promise.resolve(parts[1] / parts[0]);
         }
-        if (!probeSrc) return Promise.resolve(9 / 16);
-        return probeImageRatio(probeSrc).then((r) => (r ? r : 9 / 16));
+        return Promise.resolve(9 / 16);
     };
 
     const createThumbMedia = (thumb) => {
         if (archiveMediaType(thumb) === 'image') {
             const img = document.createElement('img');
-            img.src = thumb.src;
+            img.src = thumb.thumb || thumb.src;
             img.alt = '';
             img.loading = 'lazy';
             img.decoding = 'async';
@@ -329,7 +326,7 @@ function initMotionGallery() {
 
         const media = createThumbMedia(videoData);
         videoContainer.appendChild(media);
-        queueArchiveItem(videoContainer, videoData.ratio, isImage ? videoSrc : videoData.poster);
+        queueArchiveItem(videoContainer, videoData.ratio);
         syncArchiveItemRatio(videoContainer);
         if (media.tagName === 'VIDEO') {
             bindArchivePreviewInteraction(media, { heavy: true });
@@ -355,7 +352,7 @@ function initMotionGallery() {
             const media = createThumbMedia(thumb);
             if (archiveMediaType(thumb) !== 'image' && thumb.heavy) media.dataset.heavy = 'true';
             item.appendChild(media);
-            queueArchiveItem(item, thumb.ratio, archiveMediaType(thumb) === 'image' ? thumb.src : thumb.poster);
+            queueArchiveItem(item, thumb.ratio);
             syncArchiveItemRatio(item);
             if (media.tagName === 'VIDEO') {
                 bindArchivePreviewInteraction(media, { heavy: !!thumb.heavy });
@@ -377,7 +374,7 @@ function initMotionGallery() {
 
             const media = createThumbMedia(thumb);
             link.appendChild(media);
-            queueArchiveItem(link, thumb.ratio, archiveMediaType(thumb) === 'image' ? thumb.src : thumb.poster);
+            queueArchiveItem(link, thumb.ratio);
             syncArchiveItemRatio(link);
             if (media.tagName === 'VIDEO') {
                 bindArchivePreviewInteraction(media, {});
@@ -606,6 +603,7 @@ function openArchiveStudyViewer(studyIndex) {
             poster: study.poster || null,
             label: study.tooltip || 'View 1',
             caption: study.tooltipSubtitle || '',
+            thumb: study.thumb || null,
         }],
     });
 }
