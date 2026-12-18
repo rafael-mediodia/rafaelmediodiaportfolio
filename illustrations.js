@@ -1,8 +1,23 @@
 const illustrations = [
     { file: 'up and up.jpg', thumb: 'thumbs/up-and-up.jpg', w: 2778, h: 1940, tooltip: 'Up and Up', filters: ['still', '2d'], format: 'Still / 2D' },
     { file: 'Weighted_FINAL@300x-100.jpg', thumb: 'thumbs/Weighted_FINAL_300x-100.jpg', w: 4501, h: 6930, tooltip: 'Weighted', filters: ['still', '2d'], format: 'Still / 2D' },
+    { file: 'MakeAWish.mp4', thumb: 'thumbs/MakeAWish.gif', w: 1920, h: 1080, tooltip: 'Make A Wish', filters: ['moving', '2d'], format: 'Moving / 2D', media: 'video' },
     { file: 'The Cannoli Mage.JPG', thumb: 'thumbs/The-Cannoli-Mage.jpg', w: 1800, h: 1275, tooltip: 'The Cannoli Mage', filters: ['still', '2d'], format: 'Still / 2D' },
-    { file: 'rockplaydate.mp4', thumb: 'thumbs/rockplaydate.jpg', w: 960, h: 767, tooltip: 'Rock Playdate', filters: ['moving', '3d'], format: 'Moving / 3D', media: 'video' },
+    {
+        file: 'ident-up.mp4',
+        thumb: 'thumbs/ident-up.gif',
+        w: 1080,
+        h: 1080,
+        tooltip: 'RISD 150 Ident',
+        filters: ['moving', '2d'],
+        format: 'Moving / 2D',
+        media: 'video',
+        frames: [
+            { file: 'ident-up.mp4', thumb: 'thumbs/ident-up.jpg', label: 'Top view' },
+            { file: 'ident-side.mp4', thumb: 'thumbs/ident-side.jpg', label: 'Side view' },
+        ],
+    },
+    { file: 'rockplaydate.mp4', thumb: 'thumbs/rockplaydate.gif', w: 960, h: 767, tooltip: 'Rock Playdate', filters: ['moving', '3d'], format: 'Moving / 3D', media: 'video' },
     {
         file: 'bearlookingdown.png',
         thumb: 'thumbs/bearlookingdown.jpg',
