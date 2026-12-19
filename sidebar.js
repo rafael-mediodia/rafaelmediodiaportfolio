@@ -199,15 +199,15 @@ function renderSpotlightList(items, linkClass) {
 function buildSidebarHTML(prefix, currentPath = window.location.pathname) {
     const recognition = getSidebarRecognition();
     const isIllustrationPage = currentPath.includes('/illustration/');
-    const isTypefacesPage = currentPath.includes('typefaces.html');
+    const isExperimentsPage = currentPath.includes('experiments.html');
     const isArchivePage = currentPath.includes('archive.html') || currentPath.includes('motion.html');
-    const designCurrent = isIllustrationPage || isTypefacesPage || isArchivePage ? '' : ' info-portfolio-link--active';
+    const designCurrent = isIllustrationPage || isArchivePage || isExperimentsPage ? '' : ' info-portfolio-link--active';
     const illustrationCurrent = isIllustrationPage ? ' info-portfolio-link--active' : '';
-    const typefacesCurrent = isTypefacesPage ? ' info-portfolio-link--active' : '';
+    const experimentsCurrent = isExperimentsPage ? ' info-portfolio-link--active' : '';
     const archiveCurrent = isArchivePage ? ' info-portfolio-link--active' : '';
-    const designAria = isIllustrationPage || isTypefacesPage || isArchivePage ? '' : ' aria-current="page"';
+    const designAria = isIllustrationPage || isArchivePage || isExperimentsPage ? '' : ' aria-current="page"';
     const illustrationAria = isIllustrationPage ? ' aria-current="page"' : '';
-    const typefacesAria = isTypefacesPage ? ' aria-current="page"' : '';
+    const experimentsAria = isExperimentsPage ? ' aria-current="page"' : '';
     const archiveAria = isArchivePage ? ' aria-current="page"' : '';
     const motionReelLink = isIllustrationPage
         ? ''
@@ -217,7 +217,7 @@ function buildSidebarHTML(prefix, currentPath = window.location.pathname) {
             <nav class="info-portfolio-switch" aria-label="Portfolio switcher">
                 <a href="${prefix}index.html" class="info-portfolio-link${designCurrent}"${designAria}>Design</a>
                 <a href="${prefix}illustration/" class="info-portfolio-link${illustrationCurrent}"${illustrationAria}>Illustration</a>
-                <a href="${prefix}typefaces.html" class="info-portfolio-link${typefacesCurrent}"${typefacesAria}>Typefaces</a>
+                <a href="${prefix}experiments.html" class="info-portfolio-link${experimentsCurrent}"${experimentsAria}>Experiments</a>
                 <a href="${prefix}archive.html" class="info-portfolio-link${archiveCurrent}"${archiveAria}>Archive</a>
                 <button type="button" class="info-sidebar-toggle" aria-expanded="false" aria-controls="infoSidebarInner">
                     <span class="info-sidebar-toggle-label">Rafael Mediodia</span>

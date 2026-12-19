@@ -1153,11 +1153,9 @@ function initTypefaceGalleryThumb(thumb) {
     thumb.style.position = 'relative';
     thumb.innerHTML = '';
 
-    slides.forEach((slide, index) => {
+    slides.forEach((slide) => {
         const layer = createTypefaceThumbSlide(slide);
-        layer.classList.add('typeface-thumb-slide--tile');
         layer.style.pointerEvents = 'none';
-        layer.style.setProperty('--typeface-thumb-tile', index);
         thumb.appendChild(layer);
     });
 }

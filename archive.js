@@ -109,9 +109,6 @@ const archiveExternal = [
 // Motion studies — single-asset clips that open in the video zoom viewer.
 const archiveStudies = [
     { src: 'Archive/Clayletter_Knight.MP4', poster: archivePoster('Clayletter_Knight.jpg'), tooltip: 'Clayletter Knight', featured: true },
-    { src: 'Archive/keyvisualmotion_andteam.MP4', poster: archivePoster('keyvisualmotion_andteam.jpg'), tooltip: 'Key Visual Motion', featured: true },
-    { src: 'Archive/runningalong.MP4', poster: archivePoster('runningalong.jpg'), tooltip: 'Running Along', featured: true },
-    { src: 'Archive/swordfight.MP4', poster: archivePoster('swordfight.jpg'), tooltip: 'Sword Fight', featured: true },
     { src: 'Archive/watchingfromthewindow.MP4', poster: archivePoster('watchingfromthewindow.jpg'), ratio: '4 / 3', tooltip: 'Watching From The Window', featured: true },
     { src: 'Archive/studies/LexingtonLegends-Loading-Mascot.gif', ratio: '1 / 1', tooltip: 'Lexington Legends Loading Mascot' },
     { src: 'Archive/studies/Birt and Wirm.jpg', thumb: 'Archive/thumbs/birt and wirm-thumb.jpg', ratio: '2550 / 3300', tooltip: 'Birt and Wirm' },

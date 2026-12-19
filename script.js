@@ -67,6 +67,14 @@ function getRandomMotionVideo() {
 
 const projects = [
     {
+        id: 'typefaces',
+        title: 'Typefaces',
+        thumbnailType: 'typefaces',
+        page: 'typefaces.html',
+        skills: ['Typeface design', 'Variable fonts', 'Lettering'],
+        previewMedia: [],
+    },
+    {
         id: 'project-risd-150-ident',
         title: 'RISD 150th Anniversary Ident',
         tabTitle: 'RISD 150 Ident',
@@ -172,15 +180,6 @@ const projects = [
         previewMedia: [
             { src: 'Breakout/Breakout-Transition.mp4', type: 'video' },
         ],
-    },
-    {
-        id: 'typefaces',
-        title: 'Typefaces',
-        subtitle: 'I love drawing and seeing how they become systems. This lead me to type design!',
-        thumbnailType: 'typefaces',
-        page: 'typefaces.html',
-        skills: ['Typeface design', 'Variable fonts', 'Lettering'],
-        previewMedia: [],
     },
 ];
 
@@ -1007,8 +1006,11 @@ function initHomeComicScroll(gallery) {
             return;
         }
         const tabs = Array.from(nav.querySelectorAll('.design-jump-link'));
-        const avail = nav.clientWidth;
         const gap = parseFloat(getComputedStyle(nav).gap) || 0;
+        let avail = nav.clientWidth;
+        nav.querySelectorAll(':scope > :not(.design-jump-link)').forEach((extra) => {
+            avail -= extra.getBoundingClientRect().width + gap;
+        });
         let used = 0;
         let split = tabs.length;
         for (let i = 0; i < tabs.length; i += 1) {
