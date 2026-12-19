@@ -69,6 +69,7 @@ const projects = [
     {
         id: 'typefaces',
         title: 'Typefaces',
+        subtitle: 'A practice of understanding how to draw in systems.',
         thumbnailType: 'typefaces',
         page: 'typefaces.html',
         skills: ['Typeface design', 'Variable fonts', 'Lettering'],

@@ -4847,8 +4847,6 @@ body.project-media-modal-open .project-images-panel {
     position: relative;
     overflow: hidden;
     background: var(--bg);
-    border-color: var(--text);
-    box-shadow: 5px 5px 0 var(--text);
 }
 
 .project-thumb.typeface-thumb:hover,
@@ -4880,6 +4878,11 @@ body.project-media-modal-open .project-images-panel {
 .project-thumb.typeface-thumb .typeface-thumb-slide:nth-child(5) { animation-delay: -4.5s; }
 .project-thumb.typeface-thumb .typeface-thumb-slide:nth-child(6) { animation-delay: -3s; }
 .project-thumb.typeface-thumb .typeface-thumb-slide:nth-child(7) { animation-delay: -1.5s; }
+
+.project-thumb.typeface-thumb .typeface-thumb-slide:nth-child(5),
+.project-thumb.typeface-thumb .typeface-thumb-slide:nth-child(6) {
+    transform: translateY(0.8rem);
+}
 
 @keyframes typefaceThumbFlash {
     0% { opacity: 0; }
