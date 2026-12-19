@@ -252,9 +252,6 @@ function buildSidebarHTML(prefix, currentPath = window.location.pathname) {
                         <div class="info-current">
                             Designing @ TBD ˚ ༘
                         </div>
-                        <div class="info-previous">
-                            Previously @ <a href="https://bsrlive.com/" class="info-link" target="_blank">${nb('Brown', 'Student', 'Radio')}</a>, <a href="https://mediocre.rodeo" class="info-link" target="_blank">Mediocre</a>, <a href="https://visions-mag.squarespace.com/" class="info-link" target="_blank">VISIONS</a>
-                        </div>
                         <div class="info-links">
                             <a href="mailto:rafaelmediodiawork@gmail.com" class="info-link">EMAIL</a>
                             <a href="${prefix}RafaelMediodia-RESUME.pdf" class="info-link">RESUME</a>
@@ -797,7 +794,6 @@ function initRandomAccentHovers() {
         { selector: '.info-about-extended .info-link', mode: 'text' },
         { selector: '.info-bio-footer .info-link', mode: 'text' },
         { selector: '.info-current .info-link', mode: 'text' },
-        { selector: '.info-previous .info-link', mode: 'text' },
         { selector: '.project-back-link', mode: 'text' },
         { selector: '.writing-link', mode: 'text' },
         { selector: '.typeface-item', mode: 'text' },

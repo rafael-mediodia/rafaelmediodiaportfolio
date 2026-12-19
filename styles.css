@@ -352,14 +352,7 @@ body {
     word-break: normal;
 }
 
-.info-previous {
-    font-size: 12px;
-    margin-bottom: 0.5rem;
-    line-height: 1.4;
-    opacity: 0.7;
-    hyphens: none;
-    word-break: normal;
-}
+
 
 .info-location {
     font-size: 12px;
@@ -488,8 +481,7 @@ body {
 /* Dividers span the full prose column (not content-width) */
 .info-bio-more .info-recognition,
 .info-bio-footer,
-.info-bio-footer .info-current,
-.info-bio-footer .info-previous {
+.info-bio-footer .info-current {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -5691,10 +5683,6 @@ video:not([controls])::-webkit-media-controls-play-button {
 
     .info-bio-footer .info-current {
         margin-top: 0.75rem;
-    }
-
-    .info-bio-footer .info-previous {
-        margin-bottom: 0.35rem;
     }
 
     .info-bio-footer .info-links {
