@@ -6708,19 +6708,19 @@ video:not([controls])::-webkit-media-controls-play-button {
         text-wrap: balance;
     }
 }
-/* Experiments page — 3-column sketchbook gallery */
-.experiments-page .gallery-container {
+/* Sandbox page — 3-column sketchbook gallery */
+.sandbox-page .gallery-container {
     max-width: 1500px;
 }
 
-.experiments-gallery {
+.sandbox-gallery {
     display: flex;
     gap: var(--gap);
     align-items: flex-start;
     width: 100%;
 }
 
-.experiment-column {
+.sandbox-column {
     flex: 1 1 0;
     min-width: 0;
     display: flex;
@@ -6728,34 +6728,34 @@ video:not([controls])::-webkit-media-controls-play-button {
     gap: var(--gap);
 }
 
-.experiment-item {
+.sandbox-item {
     min-width: 0;
     cursor: pointer;
 }
 
-.experiment-item:focus-visible {
+.sandbox-item:focus-visible {
     outline: none;
 }
 
-.experiment-item:focus-visible .experiment-item-media {
+.sandbox-item:focus-visible .sandbox-item-media {
     outline: 2px solid var(--nav-color, var(--accent-sky));
     outline-offset: 2px;
 }
 
-.experiment-item-media {
+.sandbox-item-media {
     border: 0.25px solid var(--dotted-color);
     overflow: hidden;
     background: transparent;
     transition: border-color 0.18s ease;
 }
 
-.experiment-item:hover .experiment-item-media,
-.experiment-item:focus-visible .experiment-item-media {
+.sandbox-item:hover .sandbox-item-media,
+.sandbox-item:focus-visible .sandbox-item-media {
     border-color: var(--nav-color, var(--accent-sky));
 }
 
-.experiment-item-media img,
-.experiment-item-media video {
+.sandbox-item-media img,
+.sandbox-item-media video {
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -6766,7 +6766,7 @@ video:not([controls])::-webkit-media-controls-play-button {
     -webkit-user-drag: none;
 }
 
-.experiments-running-head {
+.sandbox-running-head {
     position: absolute;
     top: calc(100% + 0.5rem);
     left: 0;
@@ -6787,36 +6787,36 @@ video:not([controls])::-webkit-media-controls-play-button {
 }
 
 @media (max-width: 768px) {
-    .experiments-gallery {
+    .sandbox-gallery {
         flex-direction: column;
         gap: 1.25rem;
     }
 
-    .experiment-column {
+    .sandbox-column {
         flex: none;
         width: 100%;
     }
 
-    .experiments-running-head {
+    .sandbox-running-head {
         display: none;
     }
 }
 
 @media (hover: none), (pointer: coarse) {
-    .experiment-item {
+    .sandbox-item {
         touch-action: manipulation;
         -webkit-tap-highlight-color: transparent;
     }
 }
 
-/* Experiments zoom viewer — keep tabs uncolored */
-.experiments-page .image-zoom-title,
-.experiments-page .image-zoom-frame-tab.is-active {
+/* Sandbox zoom viewer — keep tabs uncolored */
+.sandbox-page .image-zoom-title,
+.sandbox-page .image-zoom-frame-tab.is-active {
     background: var(--bg);
     border-bottom-color: var(--bg);
 }
 
-.experiments-page .image-zoom-frame-tab.is-active {
+.sandbox-page .image-zoom-frame-tab.is-active {
     box-shadow: inset 0 -2px 0 var(--text);
 }
 
